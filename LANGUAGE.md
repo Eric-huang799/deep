@@ -209,7 +209,6 @@ quit
 | `E_SCOPE` | 签名者缺少包授权或授权操作无效 |
 | `E_TEXT` | 字符串未闭合、转义或控制字符无效 |
 | `E_UNPROVEN` | 指定的静态证明未通过，或缺少冻结的后置条件 |
-| `E_PROOF` | `prove` 的顶层结论不是 `proved`；读取 `proved`/`verdict`/`static_proof`/`suggestion`，或显式使用 `--advisory` 只取报告 |
 | `E_BOUNDS` | 向量、列表或文本索引越界，或者超出列表容量 |
 | `E_NONFINITE` | 向量加法产生非有限值 |
 | `E_NUMERIC` | 读取的向量分量不能表示为 I64 整数 |

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/deep-icon-256.png" alt="Deep icon" width="180">
+</p>
+
 # Deep
 
 **A verifiable, low-injection programming language for DeepSeek Harness and similar agent workflows, with model safety at its core.**
@@ -12,7 +16,7 @@ Deep is not "another Rust". It makes the questions that matter when an agent edi
 
 Deep answers with: a small pure-function language, frozen interfaces and contracts, function-level versions, explicit proof verdicts, dual-backend verification, replayable evidence, and one offline binary.
 
-> **Independent project.** Deep is not an official DeepSeek product. The project icon/logo is being designed by the author and will be added in a later release.
+> **Independent project.** Deep is not an official DeepSeek product.
 
 [中文说明](README.md) · [Design rationale](DESIGN.md) · [Language](LANGUAGE.md) · [Proofs](PROOF.md) · [Guarantees](GUARANTEES.md) · [Threat model](THREAT_MODEL.md) · [Maintenance](MAINTENANCE.md) · [Results](RESULTS.md)
 
@@ -117,6 +121,6 @@ Deep's safety has two layers and **does not** include model alignment or content
 
 Deep is early: Windows x64, a pure-function core, a narrow scalar static-proof fragment; no network, file I/O, FFI, `unsafe`, closures, traits, generic functions or async. It is not full Rust and does not aim to be. It is for verifiable business rules that benefit from function-level evolution, not general systems programming.
 
-The icon/logo is being designed by the project author and will be added later.
+The project icon is in [assets/deep-icon.png](assets/deep-icon.png); multiple sizes and the Windows `.ico` are in `assets/`.
 
 MIT licensed, see [LICENSE](LICENSE).

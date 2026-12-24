@@ -34,7 +34,7 @@
 
 - 仅 Windows x64；无网络/文件/FFI/unsafe/闭包/trait/泛型/async；静态证明只覆盖受支持的标量片段；`unknown` 不是证明。
 - 不替代模型对齐/内容安全；不进行内容审查；`deep guarantees` 是行为承诺，不是对实现/宿主的形式化证明。
-- 图标由项目作者设计，后续版本加入。
+- 项目图标见 `assets/deep-icon.png`；多尺寸 PNG 与 Windows `.ico` 位于 `assets/`。
 
 ## 内部迭代（未单独公开发布）
 

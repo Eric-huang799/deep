@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/deep-icon-256.png" alt="Deep icon" width="180">
+</p>
+
 # Deep
 
 **一门为 DeepSeek Harness（以及同类 Agent 工作流）设计的编程语言：可验证、低注入、可长期维护，把“模型安全”放到语言和工具的核心。**
@@ -12,7 +16,7 @@ Deep 不是“又一个 Rust”。它把下面这些问题当成语言与运行�
 
 Deep 的回答是：小语言、纯函数、冻结接口、函数级版本、显式证明结论、双后端验收、可重放证据、离线单二进制。
 
-> **独立项目**：Deep 是独立设计，不是 DeepSeek 官方产品。项目图标由作者设计，将在后续版本加入。
+> **独立项目**：Deep 是独立设计，不是 DeepSeek 官方产品。
 
 [English overview](README.en.md) · [设计思路与取舍](DESIGN.md) · [语言手册](LANGUAGE.md) · [证明机制](PROOF.md) · [零干扰保证](GUARANTEES.md) · [威胁模型](THREAT_MODEL.md) · [维护约定](MAINTENANCE.md) · [测试结果](RESULTS.md)
 
@@ -127,6 +131,6 @@ Deep 的“安全”有两层，**不包含**模型本身的对齐或内容审�
 
 Deep 仍是早期项目：Windows x64、纯函数内核、标量静态证明的窄片段；不支持网络、文件、FFI、unsafe、闭包/trait/泛型函数/async；这不是完整 Rust，也不打算成为完整 Rust。它适合“把可验证的业务规则做成小的、可函数级演进的程序”，不适合“通用系统编程”。
 
-图标（logo）由项目作者设计，将在后续版本加入。
+项目图标见 [assets/deep-icon.png](assets/deep-icon.png)（多尺寸版本与 Windows `.ico` 也在 `assets/`）。
 
 本项目用 MIT 许可证发布，见 [LICENSE](LICENSE)。
