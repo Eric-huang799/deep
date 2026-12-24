@@ -1,0 +1,29 @@
+fn net(p: i64) -> i64 {
+    let mut d = p / 30;
+    if p >= 60000 { d = p / 12; }
+    p - d - (p * 17 + 5000) / 10000
+}
+fn direct(seed: i64, count: i64) -> i64 {
+    let mut i = 0i64;
+    let mut p = seed;
+    let mut total = 0i64;
+    while i < count {
+        p = (p * 73 + 41) % 100003;
+        let mut d = p / 30;
+        if p >= 60000 { d = p / 12; }
+        total = total + (p - d - (p * 17 + 5000) / 10000);
+        i = i + 1;
+    }
+    total
+}
+fn split(seed: i64, count: i64) -> i64 {
+    let mut i = 0i64;
+    let mut p = seed;
+    let mut total = 0i64;
+    while i < count {
+        p = (p * 73 + 41) % 100003;
+        total = total + net(p);
+        i = i + 1;
+    }
+    total
+}

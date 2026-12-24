@@ -1,0 +1,7 @@
+module checks;
+
+fn test_quote() -> Bool {
+    let q = app.quote();
+    let item = deps.stock__item();
+    return q.gross == item.count * item.unit && q.reserve >= 0 && q.reserve <= q.gross;
+}

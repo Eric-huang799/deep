@@ -1,0 +1,6 @@
+endpoint_grid,programs=35,valid=14,certified=14,invalid=21,witnesses=21,false_proofs=0,tuples=630
+affine_grid,programs=96,valid=48,certified=48,invalid=48,witnesses=48,false_proofs=0,tuples=7776
+alias_grid,programs=768,valid=196,certified=196,invalid=572,witnesses=572,false_proofs=0,tuples=26112
+loop_grid,programs=250,valid=80,certified=80,invalid=170,witnesses=170,false_proofs=0,tuples=4250
+proof_grid,proved=302,valid_unknown=140,invalid_unknown=692,tuples=19278
+solver_grid,proved=442,valid_unknown=0,invalid=692,witnesses=692,false_proofs=0,tuples=19278

@@ -1,0 +1,9 @@
+encoding,mode,steps,releases,command,candidate,plan,read_reply,write_reply,total,saved,saved_pct
+o200k_base,show-replace,8,8,248,90768,0,121144,880,213040,0,0.0
+o200k_base,show-patch,8,8,264,876,0,121144,880,123164,89876,42.1874
+o200k_base,body-patch,8,8,280,876,0,1340,880,3376,209664,98.4153
+o200k_base,body-batch,8,1,126,876,80,1340,112,2534,210506,98.8106
+cl100k_base,show-replace,8,8,248,90768,0,121144,881,213041,0,0.0
+cl100k_base,show-patch,8,8,264,876,0,121144,881,123165,89876,42.1872
+cl100k_base,body-patch,8,8,280,876,0,1340,881,3377,209664,98.4149
+cl100k_base,body-batch,8,1,126,876,80,1340,112,2534,210507,98.8106

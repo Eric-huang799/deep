@@ -1,0 +1,24 @@
+module billing;
+
+fn pages(rows: I64) -> I64
+    requires rows >= 0 && rows <= 10000;
+    ensures result * 10 >= rows && result * 10 < rows + 10;
+{
+    if rows == 0 { return 0; }
+    return (rows + 9) / 10;
+}
+
+fn refund(cents: I64) -> I64
+    requires cents >= 0 && cents <= 10000;
+    ensures result >= 0 && result <= cents;
+{
+    return (cents * 15 + 50) / 100;
+}
+
+// Intentionally not called to illustrate unobserved obligations.
+fn shipping(units: I64) -> I64
+    requires units >= 0 && units <= 100;
+    ensures result >= 0;
+{
+    return units * 20;
+}

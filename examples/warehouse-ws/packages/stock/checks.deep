@@ -1,0 +1,15 @@
+module checks;
+
+fn test_parse() -> Bool {
+    let ok = app.parse(" bolt |4|275 ");
+    let bad = app.parse("bolt|0|275");
+    return ok.is_ok && ok.value.sku == "BOLT" && ok.value.count == 4 && bad.is_err;
+}
+
+fn test_exports() -> Bool {
+    let it = app.item();
+    let pr = app.problem();
+    let ld = app.ledger();
+    return it.sku == "WIDGET" && it.unit == 1250 && pr.code == 1 && pr.message.len > 0
+        && ld.sku == it.sku && ld.quantity == it.count;
+}

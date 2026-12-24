@@ -1,0 +1,14 @@
+module app;
+
+record Invoice { sku: Text, count: I64, gross: I64, reserve: I64, available: I64, tier: Text }
+
+fn order() -> Invoice {
+    let item = deps.stock__item();
+    let quote = deps.billing__quote();
+    return Invoice(item.sku, item.count, quote.gross, quote.reserve, quote.gross - quote.reserve, "standard");
+}
+
+fn main() -> I64 {
+    let o = order();
+    return o.available;
+}

@@ -1,0 +1,17 @@
+{
+  "binary": "8d6b232533220203b4933031ff5dd70157f876ee9c10e92a4eaee685e4d7168a",
+  "total": 2293,
+  "mismatches": [],
+  "rechecks": [
+    [
+      "accept/core/UsersNameUnderPrimTwin.core.antt",
+      "accept",
+      0
+    ],
+    [
+      "accept/core/OwnConstructorNamedPrimTwin.core.antt",
+      "accept",
+      0
+    ]
+  ]
+}

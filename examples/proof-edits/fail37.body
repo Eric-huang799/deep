@@ -1,0 +1,4 @@
+{
+    if rows == 37 { return 3; }
+    return (rows + 9) / 10;
+}

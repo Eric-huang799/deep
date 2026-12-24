@@ -1,0 +1,2 @@
+"invalid: mismatched types"
+second_valid/driver/src/Lib.antt: note: this answer rests on 5057 kernel item(s) admitted on trust, from the cache; 3 native extension(s) enabled (--allow-native-ext, or the project file); 228 module(s) whose elaboration came from the cache (--no-cache elaborates and checks them afresh) (`antt report` has more, under `trust`)

@@ -1,0 +1,236 @@
+{
+  "environment": {
+    "compiler": "Deep 0.7.0",
+    "exe_sha256": "209cd2da8c9c4afe3ea7074e5998c48f0ff88edda627e5afc7d11adc7a66ae45",
+    "source_sha256": "e01e64d842dbaa10b16cbebea28b14b22ffc152a0283bfdbd5c19b0f61e5cd17",
+    "logical_cpu": 24,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.7",
+    "groups": 5,
+    "clients": 8,
+    "v0_state": "29c14cd96704becc353cb596ba5e505cc054e7cea50c6f5decc440e231f04308"
+  },
+  "results": {
+    "module_merge": {
+      "requests": 40,
+      "versions": 40,
+      "conflicts": 0,
+      "accepted_edits": 40,
+      "total_measured_ms": 4842.0158,
+      "versions_per_sec": 8.261,
+      "accepted_edits_per_sec": 8.261,
+      "group_ms": {
+        "n": 5,
+        "median": 972.0746,
+        "p95": 1029.0499
+      },
+      "all_clients_overlap_ms": {
+        "n": 5,
+        "median": 187.3892,
+        "p95": 264.7633
+      },
+      "success_ms": {
+        "n": 40,
+        "median": 588.0301,
+        "p95": 971.9492
+      },
+      "conflict_ms": null,
+      "wait_ms": {
+        "n": 40,
+        "median": 264.3115,
+        "p95": 655.06
+      },
+      "lock_ms": {
+        "n": 40,
+        "median": 106.916,
+        "p95": 117.182
+      },
+      "speculative_ms": {
+        "n": 40,
+        "median": 163.802,
+        "p95": 196.899
+      },
+      "internal_retries": 35,
+      "verified_packages": 160,
+      "module_checks": 40,
+      "carried": 0,
+      "discarded": 140
+    },
+    "module_batch": {
+      "requests": 5,
+      "versions": 5,
+      "conflicts": 0,
+      "accepted_edits": 40,
+      "total_measured_ms": 669.0861,
+      "versions_per_sec": 7.473,
+      "accepted_edits_per_sec": 59.783,
+      "group_ms": {
+        "n": 5,
+        "median": 127.0427,
+        "p95": 160.4909
+      },
+      "all_clients_overlap_ms": null,
+      "success_ms": {
+        "n": 5,
+        "median": 127.0427,
+        "p95": 160.4909
+      },
+      "conflict_ms": null,
+      "wait_ms": {
+        "n": 5,
+        "median": 0.403,
+        "p95": 0.446
+      },
+      "lock_ms": {
+        "n": 5,
+        "median": 14.821,
+        "p95": 20.958
+      },
+      "speculative_ms": {
+        "n": 5,
+        "median": 90.627,
+        "p95": 124.599
+      },
+      "internal_retries": 0,
+      "verified_packages": 20,
+      "module_checks": 5,
+      "carried": 0,
+      "discarded": 0
+    },
+    "shops_merge": {
+      "requests": 40,
+      "versions": 40,
+      "conflicts": 0,
+      "accepted_edits": 40,
+      "total_measured_ms": 2820.0834,
+      "versions_per_sec": 14.184,
+      "accepted_edits_per_sec": 14.184,
+      "group_ms": {
+        "n": 5,
+        "median": 536.7193,
+        "p95": 682.4076
+      },
+      "all_clients_overlap_ms": {
+        "n": 5,
+        "median": 230.0101,
+        "p95": 330.8016
+      },
+      "success_ms": {
+        "n": 40,
+        "median": 410.356,
+        "p95": 586.49
+      },
+      "conflict_ms": null,
+      "wait_ms": {
+        "n": 40,
+        "median": 120.939,
+        "p95": 269.555
+      },
+      "lock_ms": {
+        "n": 40,
+        "median": 42.156,
+        "p95": 59.137
+      },
+      "speculative_ms": {
+        "n": 40,
+        "median": 193.6105,
+        "p95": 270.16
+      },
+      "internal_retries": 35,
+      "verified_packages": 160,
+      "module_checks": 40,
+      "carried": 105,
+      "discarded": 35
+    },
+    "shops_batch": {
+      "requests": 5,
+      "versions": 5,
+      "conflicts": 0,
+      "accepted_edits": 40,
+      "total_measured_ms": 1691.9603,
+      "versions_per_sec": 2.955,
+      "accepted_edits_per_sec": 23.641,
+      "group_ms": {
+        "n": 5,
+        "median": 312.6327,
+        "p95": 489.7253
+      },
+      "all_clients_overlap_ms": null,
+      "success_ms": {
+        "n": 5,
+        "median": 312.6327,
+        "p95": 489.7253
+      },
+      "conflict_ms": null,
+      "wait_ms": {
+        "n": 5,
+        "median": 0.405,
+        "p95": 0.464
+      },
+      "lock_ms": {
+        "n": 5,
+        "median": 7.971,
+        "p95": 9.096
+      },
+      "speculative_ms": {
+        "n": 5,
+        "median": 284.741,
+        "p95": 463.876
+      },
+      "internal_retries": 0,
+      "verified_packages": 125,
+      "module_checks": 40,
+      "carried": 0,
+      "discarded": 0
+    },
+    "conflict_merge": {
+      "requests": 40,
+      "versions": 5,
+      "conflicts": 35,
+      "accepted_edits": 5,
+      "total_measured_ms": 1350.0606,
+      "versions_per_sec": 3.704,
+      "accepted_edits_per_sec": 3.704,
+      "group_ms": {
+        "n": 5,
+        "median": 261.565,
+        "p95": 320.5725
+      },
+      "all_clients_overlap_ms": {
+        "n": 5,
+        "median": 200.167,
+        "p95": 259.6337
+      },
+      "success_ms": {
+        "n": 5,
+        "median": 200.259,
+        "p95": 259.8061
+      },
+      "conflict_ms": {
+        "n": 35,
+        "median": 239.0192,
+        "p95": 312.541
+      },
+      "wait_ms": {
+        "n": 5,
+        "median": 0.394,
+        "p95": 1.287
+      },
+      "lock_ms": {
+        "n": 5,
+        "median": 27.131,
+        "p95": 41.634
+      },
+      "speculative_ms": {
+        "n": 5,
+        "median": 129.429,
+        "p95": 217.103
+      },
+      "internal_retries": 0,
+      "verified_packages": 20,
+      "module_checks": 5,
+      "carried": 0,
+      "discarded": 0
+    }
+  }
+}

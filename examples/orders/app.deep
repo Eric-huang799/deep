@@ -1,0 +1,6 @@
+module app;
+
+// first = pages, second = refund in cents
+fn main() -> Pair {
+    return native.pair(billing.pages(101), billing.refund(99));
+}

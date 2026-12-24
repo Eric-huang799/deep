@@ -1,0 +1,12 @@
+module loop;
+
+fn main() -> I64 {
+    var i = 0;
+    var total = 0;
+    while i < 20000 {
+        total = total + (i * 17 + 5) % 97;
+        i = i + 1;
+    }
+    return total;
+}
+

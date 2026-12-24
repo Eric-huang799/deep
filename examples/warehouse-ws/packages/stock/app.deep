@@ -1,0 +1,47 @@
+module app;
+
+record Item { sku: Text, count: I64, unit: I64 }
+record Problem { code: I64, message: Text }
+record Stock { sku: Text, quantity: I64 }
+
+type Numbers = Option<I64>;
+type Fields = List<Text, 16>;
+type Parsed = Result<Item, Text>;
+
+fn parse(line: Text) -> Parsed {
+    let fields = Fields.split(line, "|");
+    if fields.len != 3 { return Parsed.err("expected SKU|quantity|unit cents"); }
+    let sku = Text.upper_ascii(Text.trim(fields[0]));
+    if sku.len == 0 || sku.len > 24 || Text.contains(sku, ",") || Text.contains(sku, ":") {
+        return Parsed.err("invalid SKU");
+    }
+    let qty = Numbers.parse_i64(Text.trim(fields[1]));
+    let price = Numbers.parse_i64(Text.trim(fields[2]));
+    if qty.is_none || price.is_none { return Parsed.err("invalid number"); }
+    if qty.value < 1 || qty.value > 1000 || price.value < 0 || price.value > 1000000 {
+        return Parsed.err("out of range");
+    }
+    return Parsed.ok(Item(sku, qty.value, price.value));
+}
+
+fn item() -> Item {
+    let parsed = parse("widget|3|1250");
+    assert parsed.is_ok;
+    return parsed.value;
+}
+
+fn problem() -> Problem {
+    let parsed = parse("widget|bad|100");
+    if parsed.is_err { return Problem(1, parsed.error); }
+    return Problem(0, "");
+}
+
+fn ledger() -> Stock {
+    let it = item();
+    return Stock(it.sku, it.count);
+}
+
+fn main() -> I64 {
+    let it = item();
+    return it.count * it.unit;
+}

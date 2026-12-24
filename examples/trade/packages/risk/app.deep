@@ -1,0 +1,15 @@
+module app;
+
+fn main() -> Bool {
+    return deps.invoice__insured() && native.first(deps.invoice()) >= deps.invoice__coupon();
+}
+
+fn reserve() -> I64
+    ensures result >= 0;
+{
+    if main() {
+        return 0;
+    }
+    let order = deps.invoice();
+    return native.first(order) + native.second(order) - deps.invoice__coupon();
+}

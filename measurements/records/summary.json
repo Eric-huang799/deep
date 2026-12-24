@@ -1,0 +1,129 @@
+{
+  "exe_sha256": "92e522d65a376209bfa8dd6aa283f75b8ccb8f4f91dcc652e8490efc32ff60c4",
+  "python": "3.12.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "example_lock_sha256": "d2a2e3928af14cbd97c54cd8fd9eaea41d28d946c7b15ea7ff5fadc3d0b9fa41",
+  "workspace_lock_sha256": "d2a2e3928af14cbd97c54cd8fd9eaea41d28d946c7b15ea7ff5fadc3d0b9fa41",
+  "timings_ms": {
+    "init": 157.391,
+    "patch": 73.805,
+    "merge": 59.139,
+    "rejected_patch": 27.964,
+    "rollback": 38.53,
+    "audit": 30.152,
+    "historical_run": 33.984
+  },
+  "states": {
+    "v0": "dcf7cb5c0e304923b3a7cb40ac6790f73ccbafaceabb1b3a2350da69e77173e8",
+    "v1": "4064c5d3f33fa16925735a9fddb03114d77a2badaeeb27ad84947de5153a17ff",
+    "v2": "2e49f1f7ca840931c9def5e7d74322b632d11f08d532b9d933ade31d72006205",
+    "v3": "2fdabe3edd7a4faf259e2f491ef5716c57e2d81803d5af8de0f0da659ef09caa",
+    "imported": "2fdabe3edd7a4faf259e2f491ef5716c57e2d81803d5af8de0f0da659ef09caa"
+  },
+  "values": {
+    "v0": 3375,
+    "v1": 3563,
+    "v2": 3563,
+    "v3": 3375
+  },
+  "verified": {
+    "init": 6,
+    "patch": 4,
+    "merge": 2,
+    "rollback": 4
+  },
+  "reused_packages": {
+    "patch": 2,
+    "merge": 4,
+    "rollback": 2
+  },
+  "outputs": {
+    "billing": {
+      "quote": {
+        "gross": 3750,
+        "reserve": 375
+      }
+    },
+    "desk": {
+      "order": {
+        "sku": "WIDGET",
+        "count": 3,
+        "gross": 3750,
+        "reserve": 375,
+        "available": 3375,
+        "tier": "preferred"
+      }
+    },
+    "orders": {
+      "order": {
+        "sku": "WIDGET",
+        "count": 3,
+        "gross": 3750,
+        "reserve": 375,
+        "available": 3375
+      },
+      "error": {
+        "code": 1,
+        "message": "invalid number"
+      }
+    },
+    "orders2": {
+      "order": {
+        "sku": "WIDGET",
+        "count": 3,
+        "gross": 3750,
+        "reserve": 375,
+        "available": 3375,
+        "tier": "preferred"
+      }
+    },
+    "stock": {
+      "item": {
+        "sku": "WIDGET",
+        "count": 3,
+        "unit": 1250
+      },
+      "problem": {
+        "code": 1,
+        "message": "invalid number"
+      },
+      "ledger": {
+        "sku": "WIDGET",
+        "quantity": 3
+      }
+    },
+    "tax": {
+      "rate": 10
+    }
+  },
+  "legacy_0_7_0": {
+    "old_exe_sha256": "209cd2da8c9c4afe3ea7074e5998c48f0ff88edda627e5afc7d11adc7a66ae45",
+    "old_state": "8c84c7eb77f76919b42864027474e59a88f89dc8c9f81274062b354ed543d76a",
+    "status_state": "8c84c7eb77f76919b42864027474e59a88f89dc8c9f81274062b354ed543d76a",
+    "refused_patch": "E_POLICY",
+    "upgraded_state": "a4cce5ead7b618ad75c09896d78b0086991d016dca42dfd42c0fbd11e311bf6b",
+    "upgrade_ms": 64.079,
+    "new_run_state": "a4cce5ead7b618ad75c09896d78b0086991d016dca42dfd42c0fbd11e311bf6b",
+    "old_audit_state": "8c84c7eb77f76919b42864027474e59a88f89dc8c9f81274062b354ed543d76a",
+    "new_audit_old_version": "E_POLICY",
+    "old_binary_on_upgraded_repo": "E_INTEGRITY"
+  },
+  "legacy_0_8_0": {
+    "old_exe_sha256": "e47ab02832b8cc7b5a32cb621edd06cdeab64ec256ec22d020c0935eeedacd21",
+    "old_state": "b02b5c86fd072f581aa1af63b770a83de51d0d7e72b09bdb640844d703bdd3e5",
+    "status_state": "b02b5c86fd072f581aa1af63b770a83de51d0d7e72b09bdb640844d703bdd3e5",
+    "refused_patch": "E_POLICY",
+    "upgraded_state": "dcf7cb5c0e304923b3a7cb40ac6790f73ccbafaceabb1b3a2350da69e77173e8",
+    "upgrade_ms": 40.258,
+    "new_run_state": "dcf7cb5c0e304923b3a7cb40ac6790f73ccbafaceabb1b3a2350da69e77173e8",
+    "old_audit_state": "b02b5c86fd072f581aa1af63b770a83de51d0d7e72b09bdb640844d703bdd3e5",
+    "new_audit_old_version": "E_POLICY",
+    "old_binary_on_upgraded_repo": "E_INTEGRITY"
+  },
+  "same_format": {
+    "other_exe_sha256": "71e85f8d2a59fc28e239cbeb82146d4d3b428c4ffc68b6cf1ba7c18e952a1316",
+    "state": "dcf7cb5c0e304923b3a7cb40ac6790f73ccbafaceabb1b3a2350da69e77173e8",
+    "mutual_audit": true,
+    "evidence_format": 1
+  }
+}

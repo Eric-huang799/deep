@@ -1,0 +1,9 @@
+module checks;
+
+// deep:prove billing.pages
+// deep:prove billing.reserve
+// deep:prove billing.band
+
+fn test_small() -> Bool {
+    return billing.pages(0) == 0 && billing.pages(100) == 10;
+}

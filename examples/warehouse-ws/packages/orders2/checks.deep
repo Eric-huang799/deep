@@ -1,0 +1,6 @@
+module checks;
+
+fn test_order() -> Bool {
+    let o = app.order();
+    return o.gross == o.reserve + o.available && o.tier.len > 0 && o.available > 0;
+}

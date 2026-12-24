@@ -1,0 +1,57 @@
+{
+  "exe_sha256": "209cd2da8c9c4afe3ea7074e5998c48f0ff88edda627e5afc7d11adc7a66ae45",
+  "source_lock": "b26d9f029e73c270d0c13944616fe3732a1c1f25069baa4dabef418a268a2427",
+  "cases": 8192,
+  "trials": 5,
+  "seed": 7801,
+  "ordered_sha256": "bca4d4a1f28532775890350aa0af898457d148af1d36af1d5dc7c62b06d85e3b",
+  "median_ms": {
+    "1": 180.4274,
+    "4": 90.9491,
+    "8": 86.9332
+  },
+  "rows_per_s": {
+    "1": 45403.303489381324,
+    "4": 90072.359154736,
+    "8": 94233.2733639162
+  },
+  "matched_stream_rows": 512,
+  "stream_ms": 1066.945,
+  "task_ms": 57.6478,
+  "state": {
+    "零件": 674933,
+    "NUT": 692130,
+    "BOLT": 687299,
+    "PART": 651755,
+    "🍊": 703743,
+    "胶带": 709145
+  },
+  "recovered": true,
+  "refused_row": 8193,
+  "counterexample": {
+    "function": "app.hold",
+    "args": [
+      37
+    ],
+    "result": null
+  },
+  "workspace": {
+    "packages": 155,
+    "functions": 104385,
+    "code_lines": 1337739,
+    "workspace_lock": "ea1a13d8a7fa5bef491f420f0ffe3ec927c21b3c6d4617972b23afe0ca82fb8f",
+    "affected": 5,
+    "sample_per_release": 512,
+    "output_sha256": [
+      "1d0e39f75a11d992052e26d6f20d81a2d18e0cbfca0a5fb5ef12caf9d99b243c",
+      "f1eed4b4718f48c70decb61fa52b3dc9f77d78ad3aa9950886531b3e78a75272",
+      "bf9590292e08782cceb8ba29bf1538c3ceccb65a3c40786f6f02b3c3e2b9969d",
+      "f1eed4b4718f48c70decb61fa52b3dc9f77d78ad3aa9950886531b3e78a75272",
+      "1d0e39f75a11d992052e26d6f20d81a2d18e0cbfca0a5fb5ef12caf9d99b243c"
+    ],
+    "prior": 31008191676,
+    "after": 31008191748,
+    "restored": 31008191676,
+    "recovered": true
+  }
+}

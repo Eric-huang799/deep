@@ -1,0 +1,1757 @@
+{
+  "exe_sha256": "209cd2da8c9c4afe3ea7074e5998c48f0ff88edda627e5afc7d11adc7a66ae45",
+  "commands": 165,
+  "files": {
+    "app.deep": "8ce48864a64ecee040df55f53751a8dcf781dc0703a10094744ef7452f3aee98",
+    "bad.body": "c4e568fdadd4e1829395c6dd905c47cc56ee875bc3c83d649f166a5bc8cd2e10",
+    "bounds.deep": "19383cbb0dede261a61b25b485bf1b691cf7156c7a96b49e6fe04c9c9b690990",
+    "checks.deep": "263fdaba6dcd68672bd0363192d2517c726623d0eb57285cf389747ee38c1eea",
+    "direct.body": "73abccc03aa91ecc1b74cd6780ba84b3608a32e103b285a366d674144273974a",
+    "pricing.deep": "67541e1312e7437d4c600658fbbfdbd225ca6a38f32e89c242adbcb5b8dc3bcf",
+    "settlement.deep": "fe19fb4e375d4e53d445e4b26514fff72583088c3fc73e226c9b6fc416de629a",
+    "tariffs.deep": "29dc901f9186dfc3ff0e01aaf6a00091ea53f0bfe3f8baf81112f3cb493ec918"
+  },
+  "recurrence_states": 4097,
+  "received_inputs": 121,
+  "admitted": 66,
+  "excluded": 55,
+  "square_cells": 2,
+  "square_domain": 2000001,
+  "call_depth": 2,
+  "counterexample": {
+    "function": "app.total",
+    "args": [
+      37
+    ],
+    "result": null
+  },
+  "candidate_head_preserved": true,
+  "restored": true,
+  "audits": 3,
+  "reports": [
+    {
+      "function": "app.total",
+      "status": "proved",
+      "method": "induction-v1",
+      "reason": "all_reachable_obligations",
+      "line": 3,
+      "column": 4,
+      "call_depth": 2,
+      "callee_checks": 7,
+      "loop_count": 1,
+      "vm_replay": {
+        "status": "passed",
+        "mode": "sample",
+        "checked": 4,
+        "excluded": 2,
+        "fuel_used": 156009,
+        "sha256": "0723b29dfbf6de71ff31d0f40dd545d7cfa072035563a041c8a9534116e0cacc"
+      },
+      "leaf_functions": [
+        "pricing.quote",
+        "pricing.service",
+        "tariffs.units"
+      ],
+      "loop_invariants": [
+        {
+          "function": "tariffs.units",
+          "line": 9,
+          "column": 5,
+          "counter": "i",
+          "iterations": [
+            0,
+            4096
+          ],
+          "invariants": [
+            {
+              "variable": "fee",
+              "initial": 0,
+              "stride": 3
+            },
+            {
+              "variable": "i",
+              "initial": 0,
+              "stride": 1
+            }
+          ],
+          "rank": "iterations_remaining",
+          "entry": true,
+          "step": true,
+          "exit": true,
+          "termination": true
+        }
+      ],
+      "input_regions": [
+        [
+          [
+            0,
+            4096
+          ]
+        ]
+      ],
+      "vm_samples": [
+        {
+          "args": [
+            0
+          ],
+          "accepted": true,
+          "value": 7
+        },
+        {
+          "args": [
+            1
+          ],
+          "accepted": true,
+          "value": 10
+        },
+        {
+          "args": [
+            4095
+          ],
+          "accepted": true,
+          "value": 12292
+        },
+        {
+          "args": [
+            4096
+          ],
+          "accepted": true,
+          "value": 12295
+        },
+        {
+          "args": [
+            -1
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            4097
+          ],
+          "accepted": false,
+          "value": null
+        }
+      ],
+      "steps": 90,
+      "return_paths": 1,
+      "obligations": [
+        {
+          "kind": "requires",
+          "line": 4,
+          "column": 21,
+          "status": "assumed",
+          "visits": 1
+        },
+        {
+          "kind": "ensures",
+          "line": 5,
+          "column": 20,
+          "status": "proved",
+          "visits": 1
+        },
+        {
+          "kind": "arithmetic_safety",
+          "status": "proved",
+          "operations": 10
+        }
+      ]
+    },
+    {
+      "function": "bounds.square",
+      "status": "proved",
+      "method": "partition-v1",
+      "reason": "all_partitions_proved",
+      "line": 11,
+      "column": 4,
+      "solver": {
+        "outcome": "covered",
+        "nodes": 3,
+        "proved_boxes": 2,
+        "excluded_boxes": 0,
+        "steps": 57,
+        "vm_probes": 3,
+        "sha256": "42a57c78b771202e8a2fc6f652108192445b872290375026407bd03bacbbc0f8"
+      },
+      "vm_replay": {
+        "status": "passed",
+        "mode": "sample",
+        "checked": 7,
+        "excluded": 2,
+        "fuel_used": 169,
+        "sha256": "fd3069800ba11a9d6ee39339c4fc4fc8b38fbaf3a3158a2f78c0c46718f579f9"
+      },
+      "leaf_functions": [],
+      "loop_invariants": [],
+      "partitions": [
+        {
+          "bounds": [
+            [
+              -1000000,
+              0
+            ]
+          ],
+          "outcome": "proved"
+        },
+        {
+          "bounds": [
+            [
+              1,
+              1000000
+            ]
+          ],
+          "outcome": "proved"
+        }
+      ],
+      "input_regions": [
+        [
+          [
+            -1000000,
+            1000000
+          ]
+        ]
+      ],
+      "vm_samples": [
+        {
+          "args": [
+            -1000000
+          ],
+          "accepted": true,
+          "value": 1000000000000
+        },
+        {
+          "args": [
+            -999999
+          ],
+          "accepted": true,
+          "value": 999998000001
+        },
+        {
+          "args": [
+            -1
+          ],
+          "accepted": true,
+          "value": 1
+        },
+        {
+          "args": [
+            0
+          ],
+          "accepted": true,
+          "value": 0
+        },
+        {
+          "args": [
+            1
+          ],
+          "accepted": true,
+          "value": 1
+        },
+        {
+          "args": [
+            999999
+          ],
+          "accepted": true,
+          "value": 999998000001
+        },
+        {
+          "args": [
+            1000000
+          ],
+          "accepted": true,
+          "value": 1000000000000
+        },
+        {
+          "args": [
+            -1000001
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            1000001
+          ],
+          "accepted": false,
+          "value": null
+        }
+      ],
+      "steps": 76,
+      "return_paths": 2,
+      "obligations": [
+        {
+          "kind": "requires",
+          "line": 12,
+          "column": 28,
+          "status": "assumed",
+          "visits": 2
+        },
+        {
+          "kind": "ensures",
+          "line": 13,
+          "column": 25,
+          "status": "proved",
+          "visits": 2
+        },
+        {
+          "kind": "arithmetic_safety",
+          "status": "proved",
+          "operations": 4
+        }
+      ]
+    },
+    {
+      "function": "bounds.distance",
+      "status": "proved",
+      "method": "partition-v1",
+      "reason": "all_partitions_proved",
+      "line": 4,
+      "column": 4,
+      "solver": {
+        "outcome": "covered",
+        "nodes": 39,
+        "proved_boxes": 14,
+        "excluded_boxes": 6,
+        "steps": 998,
+        "vm_probes": 20,
+        "sha256": "9bafc121789f44b624b187955b73d593474fa4d847461657be30dc73f578ec7a"
+      },
+      "vm_replay": {
+        "status": "passed",
+        "mode": "all_reported_inputs",
+        "checked": 66,
+        "excluded": 20,
+        "fuel_used": 2890,
+        "sha256": "c7365bcdb2f877c72fecad11e598281b248a50b9012c0948886f02c60857484a"
+      },
+      "leaf_functions": [],
+      "loop_invariants": [],
+      "partitions": [
+        {
+          "bounds": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "outcome": "proved"
+        },
+        {
+          "bounds": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "outcome": "proved"
+        },
+        {
+          "bounds": [
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "outcome": "excluded"
+        },
+        {
+          "bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "outcome": "proved"
+        },
+        {
+          "bounds": [
+            [
+              3,
+              5
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "outcome": "excluded"
+        },
+        {
+          "bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "outcome": "proved"
+        },
+        {
+          "bounds": [
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "outcome": "proved"
+        },
+        {
+          "bounds": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "outcome": "proved"
+        },
+        {
+          "bounds": [
+            [
+              5,
+              5
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "outcome": "excluded"
+        },
+        {
+          "bounds": [
+            [
+              3,
+              5
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "outcome": "proved"
+        },
+        {
+          "bounds": [
+            [
+              6,
+              10
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "outcome": "excluded"
+        },
+        {
+          "bounds": [
+            [
+              0,
+              5
+            ],
+            [
+              6,
+              10
+            ]
+          ],
+          "outcome": "proved"
+        },
+        {
+          "bounds": [
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "outcome": "proved"
+        },
+        {
+          "bounds": [
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "outcome": "proved"
+        },
+        {
+          "bounds": [
+            [
+              8,
+              8
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "outcome": "excluded"
+        },
+        {
+          "bounds": [
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              8
+            ]
+          ],
+          "outcome": "proved"
+        },
+        {
+          "bounds": [
+            [
+              9,
+              10
+            ],
+            [
+              6,
+              8
+            ]
+          ],
+          "outcome": "excluded"
+        },
+        {
+          "bounds": [
+            [
+              6,
+              8
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "outcome": "proved"
+        },
+        {
+          "bounds": [
+            [
+              9,
+              10
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "outcome": "proved"
+        },
+        {
+          "bounds": [
+            [
+              9,
+              10
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          "outcome": "proved"
+        }
+      ],
+      "input_regions": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        [
+          [
+            0,
+            5
+          ],
+          [
+            6,
+            10
+          ]
+        ],
+        [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        [
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            7
+          ]
+        ],
+        [
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            6,
+            8
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        [
+          [
+            9,
+            9
+          ],
+          [
+            9,
+            9
+          ]
+        ],
+        [
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            10
+          ]
+        ]
+      ],
+      "vm_samples": [
+        {
+          "args": [
+            0,
+            0
+          ],
+          "accepted": true,
+          "value": 0
+        },
+        {
+          "args": [
+            0,
+            1
+          ],
+          "accepted": true,
+          "value": 1
+        },
+        {
+          "args": [
+            0,
+            2
+          ],
+          "accepted": true,
+          "value": 2
+        },
+        {
+          "args": [
+            0,
+            3
+          ],
+          "accepted": true,
+          "value": 3
+        },
+        {
+          "args": [
+            0,
+            4
+          ],
+          "accepted": true,
+          "value": 4
+        },
+        {
+          "args": [
+            0,
+            5
+          ],
+          "accepted": true,
+          "value": 5
+        },
+        {
+          "args": [
+            0,
+            6
+          ],
+          "accepted": true,
+          "value": 6
+        },
+        {
+          "args": [
+            0,
+            7
+          ],
+          "accepted": true,
+          "value": 7
+        },
+        {
+          "args": [
+            0,
+            8
+          ],
+          "accepted": true,
+          "value": 8
+        },
+        {
+          "args": [
+            0,
+            9
+          ],
+          "accepted": true,
+          "value": 9
+        },
+        {
+          "args": [
+            0,
+            10
+          ],
+          "accepted": true,
+          "value": 10
+        },
+        {
+          "args": [
+            1,
+            1
+          ],
+          "accepted": true,
+          "value": 0
+        },
+        {
+          "args": [
+            1,
+            2
+          ],
+          "accepted": true,
+          "value": 1
+        },
+        {
+          "args": [
+            1,
+            3
+          ],
+          "accepted": true,
+          "value": 2
+        },
+        {
+          "args": [
+            1,
+            4
+          ],
+          "accepted": true,
+          "value": 3
+        },
+        {
+          "args": [
+            1,
+            5
+          ],
+          "accepted": true,
+          "value": 4
+        },
+        {
+          "args": [
+            1,
+            6
+          ],
+          "accepted": true,
+          "value": 5
+        },
+        {
+          "args": [
+            1,
+            7
+          ],
+          "accepted": true,
+          "value": 6
+        },
+        {
+          "args": [
+            1,
+            8
+          ],
+          "accepted": true,
+          "value": 7
+        },
+        {
+          "args": [
+            1,
+            9
+          ],
+          "accepted": true,
+          "value": 8
+        },
+        {
+          "args": [
+            1,
+            10
+          ],
+          "accepted": true,
+          "value": 9
+        },
+        {
+          "args": [
+            2,
+            2
+          ],
+          "accepted": true,
+          "value": 0
+        },
+        {
+          "args": [
+            2,
+            3
+          ],
+          "accepted": true,
+          "value": 1
+        },
+        {
+          "args": [
+            2,
+            4
+          ],
+          "accepted": true,
+          "value": 2
+        },
+        {
+          "args": [
+            2,
+            5
+          ],
+          "accepted": true,
+          "value": 3
+        },
+        {
+          "args": [
+            2,
+            6
+          ],
+          "accepted": true,
+          "value": 4
+        },
+        {
+          "args": [
+            2,
+            7
+          ],
+          "accepted": true,
+          "value": 5
+        },
+        {
+          "args": [
+            2,
+            8
+          ],
+          "accepted": true,
+          "value": 6
+        },
+        {
+          "args": [
+            2,
+            9
+          ],
+          "accepted": true,
+          "value": 7
+        },
+        {
+          "args": [
+            2,
+            10
+          ],
+          "accepted": true,
+          "value": 8
+        },
+        {
+          "args": [
+            3,
+            3
+          ],
+          "accepted": true,
+          "value": 0
+        },
+        {
+          "args": [
+            3,
+            4
+          ],
+          "accepted": true,
+          "value": 1
+        },
+        {
+          "args": [
+            3,
+            5
+          ],
+          "accepted": true,
+          "value": 2
+        },
+        {
+          "args": [
+            3,
+            6
+          ],
+          "accepted": true,
+          "value": 3
+        },
+        {
+          "args": [
+            3,
+            7
+          ],
+          "accepted": true,
+          "value": 4
+        },
+        {
+          "args": [
+            3,
+            8
+          ],
+          "accepted": true,
+          "value": 5
+        },
+        {
+          "args": [
+            3,
+            9
+          ],
+          "accepted": true,
+          "value": 6
+        },
+        {
+          "args": [
+            3,
+            10
+          ],
+          "accepted": true,
+          "value": 7
+        },
+        {
+          "args": [
+            4,
+            4
+          ],
+          "accepted": true,
+          "value": 0
+        },
+        {
+          "args": [
+            4,
+            5
+          ],
+          "accepted": true,
+          "value": 1
+        },
+        {
+          "args": [
+            4,
+            6
+          ],
+          "accepted": true,
+          "value": 2
+        },
+        {
+          "args": [
+            4,
+            7
+          ],
+          "accepted": true,
+          "value": 3
+        },
+        {
+          "args": [
+            4,
+            8
+          ],
+          "accepted": true,
+          "value": 4
+        },
+        {
+          "args": [
+            4,
+            9
+          ],
+          "accepted": true,
+          "value": 5
+        },
+        {
+          "args": [
+            4,
+            10
+          ],
+          "accepted": true,
+          "value": 6
+        },
+        {
+          "args": [
+            5,
+            5
+          ],
+          "accepted": true,
+          "value": 0
+        },
+        {
+          "args": [
+            5,
+            6
+          ],
+          "accepted": true,
+          "value": 1
+        },
+        {
+          "args": [
+            5,
+            7
+          ],
+          "accepted": true,
+          "value": 2
+        },
+        {
+          "args": [
+            5,
+            8
+          ],
+          "accepted": true,
+          "value": 3
+        },
+        {
+          "args": [
+            5,
+            9
+          ],
+          "accepted": true,
+          "value": 4
+        },
+        {
+          "args": [
+            5,
+            10
+          ],
+          "accepted": true,
+          "value": 5
+        },
+        {
+          "args": [
+            6,
+            6
+          ],
+          "accepted": true,
+          "value": 0
+        },
+        {
+          "args": [
+            6,
+            7
+          ],
+          "accepted": true,
+          "value": 1
+        },
+        {
+          "args": [
+            6,
+            8
+          ],
+          "accepted": true,
+          "value": 2
+        },
+        {
+          "args": [
+            6,
+            9
+          ],
+          "accepted": true,
+          "value": 3
+        },
+        {
+          "args": [
+            6,
+            10
+          ],
+          "accepted": true,
+          "value": 4
+        },
+        {
+          "args": [
+            7,
+            7
+          ],
+          "accepted": true,
+          "value": 0
+        },
+        {
+          "args": [
+            7,
+            8
+          ],
+          "accepted": true,
+          "value": 1
+        },
+        {
+          "args": [
+            7,
+            9
+          ],
+          "accepted": true,
+          "value": 2
+        },
+        {
+          "args": [
+            7,
+            10
+          ],
+          "accepted": true,
+          "value": 3
+        },
+        {
+          "args": [
+            8,
+            8
+          ],
+          "accepted": true,
+          "value": 0
+        },
+        {
+          "args": [
+            8,
+            9
+          ],
+          "accepted": true,
+          "value": 1
+        },
+        {
+          "args": [
+            8,
+            10
+          ],
+          "accepted": true,
+          "value": 2
+        },
+        {
+          "args": [
+            9,
+            9
+          ],
+          "accepted": true,
+          "value": 0
+        },
+        {
+          "args": [
+            9,
+            10
+          ],
+          "accepted": true,
+          "value": 1
+        },
+        {
+          "args": [
+            10,
+            10
+          ],
+          "accepted": true,
+          "value": 0
+        },
+        {
+          "args": [
+            -1,
+            0
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            -1,
+            1
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            -1,
+            2
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            -1,
+            3
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            -1,
+            6
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            0,
+            -1
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            0,
+            11
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            1,
+            0
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            2,
+            1
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            3,
+            2
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            4,
+            3
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            5,
+            4
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            6,
+            5
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            6,
+            11
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            7,
+            6
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            8,
+            7
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            9,
+            8
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            9,
+            11
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            10,
+            9
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            11,
+            10
+          ],
+          "accepted": false,
+          "value": null
+        }
+      ],
+      "steps": 1017,
+      "return_paths": 14,
+      "obligations": [
+        {
+          "kind": "requires",
+          "line": 5,
+          "column": 53,
+          "status": "assumed",
+          "visits": 14
+        },
+        {
+          "kind": "ensures",
+          "line": 6,
+          "column": 41,
+          "status": "proved",
+          "visits": 14
+        },
+        {
+          "kind": "arithmetic_safety",
+          "status": "proved",
+          "operations": 28
+        }
+      ]
+    },
+    {
+      "function": "settlement.net",
+      "status": "proved",
+      "method": "interval-v2",
+      "reason": "all_reachable_obligations",
+      "line": 4,
+      "column": 4,
+      "call_depth": 1,
+      "callee_checks": 7,
+      "vm_replay": {
+        "status": "passed",
+        "mode": "sample",
+        "checked": 14,
+        "excluded": 8,
+        "fuel_used": 1800,
+        "sha256": "d03cc9172b594dd06144c07a60c9cca16c221761f0da74ce02341dfb492c4abb"
+      },
+      "leaf_functions": [
+        "pricing.gross",
+        "pricing.release"
+      ],
+      "loop_invariants": [],
+      "input_regions": [
+        [
+          [
+            0,
+            1000000000000
+          ],
+          [
+            0,
+            1000000000
+          ],
+          [
+            0,
+            1000000
+          ],
+          [
+            0,
+            1000000000000
+          ]
+        ]
+      ],
+      "vm_samples": [
+        {
+          "args": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "accepted": true,
+          "value": 0
+        },
+        {
+          "args": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "accepted": true,
+          "value": -1
+        },
+        {
+          "args": [
+            0,
+            0,
+            0,
+            999999999999
+          ],
+          "accepted": true,
+          "value": -999999999999
+        },
+        {
+          "args": [
+            0,
+            0,
+            0,
+            1000000000000
+          ],
+          "accepted": true,
+          "value": -1000000000000
+        },
+        {
+          "args": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "accepted": true,
+          "value": 1
+        },
+        {
+          "args": [
+            0,
+            0,
+            999999,
+            0
+          ],
+          "accepted": true,
+          "value": 999999
+        },
+        {
+          "args": [
+            0,
+            0,
+            1000000,
+            0
+          ],
+          "accepted": true,
+          "value": 1000000
+        },
+        {
+          "args": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "accepted": true,
+          "value": 1
+        },
+        {
+          "args": [
+            0,
+            999999999,
+            0,
+            0
+          ],
+          "accepted": true,
+          "value": 999999999
+        },
+        {
+          "args": [
+            0,
+            1000000000,
+            0,
+            0
+          ],
+          "accepted": true,
+          "value": 1000000000
+        },
+        {
+          "args": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "accepted": true,
+          "value": 1
+        },
+        {
+          "args": [
+            999999999999,
+            0,
+            0,
+            0
+          ],
+          "accepted": true,
+          "value": 999999999999
+        },
+        {
+          "args": [
+            1000000000000,
+            0,
+            0,
+            0
+          ],
+          "accepted": true,
+          "value": 1000000000000
+        },
+        {
+          "args": [
+            1000000000000,
+            1000000000,
+            1000000,
+            1000000000000
+          ],
+          "accepted": true,
+          "value": 1001000000
+        },
+        {
+          "args": [
+            -1,
+            0,
+            0,
+            0
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            0,
+            0,
+            -1,
+            0
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            0,
+            0,
+            0,
+            -1
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            0,
+            0,
+            0,
+            1000000000001
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            0,
+            0,
+            1000001,
+            0
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            0,
+            1000000001,
+            0,
+            0
+          ],
+          "accepted": false,
+          "value": null
+        },
+        {
+          "args": [
+            1000000000001,
+            0,
+            0,
+            0
+          ],
+          "accepted": false,
+          "value": null
+        }
+      ],
+      "steps": 103,
+      "return_paths": 1,
+      "obligations": [
+        {
+          "kind": "requires",
+          "line": 5,
+          "column": 26,
+          "status": "assumed",
+          "visits": 1
+        },
+        {
+          "kind": "requires",
+          "line": 6,
+          "column": 23,
+          "status": "assumed",
+          "visits": 1
+        },
+        {
+          "kind": "requires",
+          "line": 7,
+          "column": 28,
+          "status": "assumed",
+          "visits": 1
+        },
+        {
+          "kind": "requires",
+          "line": 8,
+          "column": 26,
+          "status": "assumed",
+          "visits": 1
+        },
+        {
+          "kind": "ensures",
+          "line": 9,
+          "column": 29,
+          "status": "proved",
+          "visits": 1
+        },
+        {
+          "kind": "arithmetic_safety",
+          "status": "proved",
+          "operations": 9
+        }
+      ]
+    }
+  ]
+}

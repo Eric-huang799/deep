@@ -1,0 +1,13 @@
+module checks;
+
+fn test_versions() -> Bool {
+    let older = deps.orders__order();
+    let newer = deps.orders2__order();
+    return older.available == newer.available && older.gross == newer.gross
+        && older.sku == newer.sku && newer.tier.len > 0;
+}
+
+fn test_order() -> Bool {
+    let o = app.order();
+    return o.gross == o.reserve + o.available;
+}

@@ -1,0 +1,58 @@
+module data070;
+
+// Aggregate inventory deltas for one warehouse. Keep business failures in
+// the return type so the next input line can still be processed.
+record Entry<K, V> { key: K, value: V }
+type Inventory = Map<Text, I64, 64>;
+type Snapshot = Entry<Text, Inventory>;
+type Problem = Entry<Text, I64>;
+type Import = Result<Snapshot, Problem>;
+type Quantity = Option<I64>;
+type Rows = List<Text, 65>;
+
+fn ingest(line: Text) -> Import {
+    let parts = Rows.split(line, "|");
+    let site = Text.trim(parts[0]);
+    if site.len == 0 || parts.len == 1 {
+        return Import.err(Problem("missing warehouse or items", 0));
+    }
+    var stock = Inventory.empty();
+    var i = 1;
+    while i < parts.len {
+        let row = parts[i];
+        let colon = Text.find(row, ":");
+        if colon < 1 { return Import.err(Problem("missing SKU or separator", i)); }
+        let sku = Text.upper_ascii(Text.trim(Text.slice(row, 0, colon)));
+        if sku.len == 0 { return Import.err(Problem("empty SKU", i)); }
+        let count = Quantity.parse_i64(Text.trim(Text.slice(row, colon + 1, row.len)));
+        match count {
+            Quantity.none { return Import.err(Problem("invalid quantity", i)); }
+            Quantity.some(n) {
+                if n < 0 || n > 1000000 {
+                    return Import.err(Problem("quantity outside range", i));
+                }
+                let before = Inventory.get_or(stock, sku, 0);
+                stock = Inventory.put(stock, sku, before + n);
+            }
+        }
+        i = i + 1;
+    }
+    return Import.ok(Snapshot(site, stock));
+}
+
+fn total(line: Text) -> I64 {
+    match ingest(line) {
+        Import.ok(entry) {
+            var amount = 0;
+            for sku in entry.value {
+                amount = amount + entry.value[sku];
+            }
+            return amount;
+        }
+        Import.err(problem) { return -1; }
+    }
+}
+
+fn main() -> Import {
+    return ingest("上海|widget:3|bolt:10|Widget:7");
+}

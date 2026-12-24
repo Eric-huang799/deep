@@ -1,0 +1,7 @@
+from Prim.Native.String use String
+from Rattle.syntax.specs.Grammar use file, body
+from Rattle.syntax.specs.Input use from_source
+from RattleReference.Prelude use text, is_some, if◌then◌else◌, ◌&&◌
+
+abbrev pub value : String
+value = if is_some (file (text "@SOURCE@")) @CHECKS@ then "valid" else "invalid"

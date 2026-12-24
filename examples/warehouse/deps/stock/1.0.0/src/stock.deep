@@ -1,0 +1,53 @@
+module stock;
+
+record Entry<K,V> { key: K, value: V }
+record Movement { sku: Text, count: I64, unit: I64 }
+type Numbers = Option<I64>;
+type Parsed = Result<Movement,Text>;
+type Fields = List<Text, 16>;
+type Ledger = Map<Text,I64,64>;
+type Lines = List<Text,64>;
+
+fn parse(line: Text) -> Parsed {
+    let fields = Fields.split(line, "|");
+    if fields.len != 3 { return Parsed.err("expected SKU|quantity|unit cents"); }
+    let sku = Text.upper_ascii(Text.trim(fields[0]));
+    if sku.len == 0 || sku.len > 24 || Text.contains(sku, ",") || Text.contains(sku, ":") {
+        return Parsed.err("invalid SKU");
+    }
+    let qty = Numbers.parse_i64(Text.trim(fields[1]));
+    let price = Numbers.parse_i64(Text.trim(fields[2]));
+    if qty.is_none || price.is_none { return Parsed.err("invalid number"); }
+    if qty.value < 1 || qty.value > 1000 || price.value < 0 || price.value > 1000000 {
+        return Parsed.err("out of range");
+    }
+    return Parsed.ok(Movement(sku, qty.value, price.value));
+}
+
+fn restore(state: Text) -> Ledger {
+    var books = Ledger.empty();
+    if state.len == 0 { return books; }
+    for line in Lines.split(state, ",") {
+        let item = Fields.split(line, ":");
+        assert item.len == 2 && item[0].len > 0;
+        assert !Ledger.contains(books, item[0]);
+        let qty = Text.parse_i64(item[1]);
+        assert qty >= 0;
+        books = Ledger.put(books, item[0], qty);
+    }
+    return books;
+}
+
+fn move(state: Text, line: Text) -> Text {
+    let parsed = parse(line);
+    assert parsed.is_ok;
+    let item = parsed.value;
+    let books = restore(state);
+    let updated = Ledger.put(books, item.sku, Ledger.get_or(books, item.sku, 0) + item.count);
+    var lines = Lines.empty();
+    for key in updated {
+        let prefix = Text.concat(key, ":");
+        lines = Lines.push(lines, Text.concat(prefix, Text.from_i64(updated[key])));
+    }
+    return Lines.join(lines, ",");
+}

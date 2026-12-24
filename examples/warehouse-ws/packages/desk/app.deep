@@ -1,0 +1,16 @@
+module app;
+
+record Invoice { sku: Text, count: I64, gross: I64, reserve: I64, available: I64, tier: Text }
+
+fn order() -> Invoice {
+    let older = deps.orders__order();
+    let newer = deps.orders2__order();
+    assert older.sku == newer.sku && older.count == newer.count;
+    assert older.gross == newer.gross && older.reserve == newer.reserve && older.available == newer.available;
+    return Invoice(newer.sku, newer.count, newer.gross, newer.reserve, newer.available, newer.tier);
+}
+
+fn main() -> I64 {
+    let o = order();
+    return o.available;
+}

@@ -1,0 +1,21 @@
+module app;
+
+// The two components are item price and shipping in cents.
+fn main() -> Pair {
+    return native.pair(12000, 500);
+}
+
+fn coupon() -> I64
+    ensures result >= 0 && result <= 5000;
+{
+    return 1000;
+}
+
+fn insured() -> Bool {
+    return true;
+}
+
+// Payment processor and handling fees.
+fn fees() -> Pair {
+    return native.pair(180, 50);
+}

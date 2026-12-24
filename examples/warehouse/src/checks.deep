@@ -1,0 +1,15 @@
+module checks;
+
+// deep:prove app.hold
+fn test_amount() -> Bool {
+    let item = app.invoice("零件|3|1250").value;
+    return item.sku == "零件" && item.gross == 3750 && item.reserve + item.available == item.gross;
+}
+fn test_input() -> Bool {
+    return app.invoice("part|bad|100").is_err && app.invoice("part|0|100").is_err;
+}
+fn test_ledger() -> Bool {
+    let one = stock.move("", "part|3|200");
+    let next = stock.move(one, "PART|2|150");
+    return stock.restore(next)["PART"] == 5;
+}

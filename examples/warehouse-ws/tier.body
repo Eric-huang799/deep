@@ -1,0 +1,5 @@
+{
+    let item = deps.stock__item();
+    let quote = deps.billing__quote();
+    return Invoice(item.sku, item.count, quote.gross, quote.reserve, quote.gross - quote.reserve, "preferred");
+}

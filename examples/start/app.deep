@@ -1,0 +1,6 @@
+module app;
+
+// 千位以上是页数，末三位是以分计的退款额。
+fn main() -> I64 {
+    return front.pages(101) * 1000 + back.refund(99);
+}

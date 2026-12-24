@@ -1,0 +1,39 @@
+{
+  "binary": "209cd2da8c9c4afe3ea7074e5998c48f0ff88edda627e5afc7d11adc7a66ae45",
+  "source": "cccbda4f960ee455449b96bbcc9ccc2c3fbcca248eaa0e6fb353b7d7d5ce3a81",
+  "verified": {
+    "pages": {
+      "status": "passed",
+      "mode": "sample",
+      "checked": 4,
+      "excluded": 2,
+      "fuel_used": 141,
+      "sha256": "218f3baf8d78992de681e9e5ca4bbf523a543c7acbbe72217ce13392b229096d"
+    },
+    "reserve": {
+      "status": "passed",
+      "mode": "sample",
+      "checked": 6,
+      "excluded": 2,
+      "fuel_used": 163,
+      "sha256": "1d0c1a01ce446572ef744b9643ca46d4f64017dbafb8f2baac1bcfddef954a7a"
+    },
+    "band": {
+      "status": "passed",
+      "mode": "all_reported_inputs",
+      "checked": 4,
+      "excluded": 3,
+      "fuel_used": 138,
+      "sha256": "5f222e23c8ae1095bad7242131465633a03704d0f42f56d5988515388af88fb0"
+    },
+    "counted": {
+      "status": "passed",
+      "mode": "all_reported_inputs",
+      "checked": 6,
+      "excluded": 2,
+      "fuel_used": 274,
+      "sha256": "2f079da21b00ede6b01278235bba23b74c71159e4f17d1b4946225fdd5c6173b"
+    }
+  },
+  "unknown": "unsupported_loop"
+}

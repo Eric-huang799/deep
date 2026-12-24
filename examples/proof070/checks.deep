@@ -1,0 +1,10 @@
+module checks;
+
+// deep:prove app.total
+// deep:prove bounds.distance
+// deep:prove bounds.square
+// deep:prove settlement.net
+
+fn test_open() -> Bool {
+    return app.main() == 10 && bounds.distance(0, 1) == 1 && bounds.square(-1) == 1;
+}

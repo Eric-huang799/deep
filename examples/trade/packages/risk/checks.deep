@@ -1,0 +1,8 @@
+module checks;
+
+fn test_hold() -> Bool {
+    if app.main() {
+        return app.reserve() == 0;
+    }
+    return app.reserve() > 0;
+}

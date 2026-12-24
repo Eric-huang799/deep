@@ -1,0 +1,16 @@
+{
+  "exe_sha256": "209cd2da8c9c4afe3ea7074e5998c48f0ff88edda627e5afc7d11adc7a66ae45",
+  "median_ms": 28.60015,
+  "p95_ms": 30.0867,
+  "n": 20,
+  "identical_objects": true,
+  "publication_matches": true,
+  "restored": true,
+  "negative_preserved": true,
+  "encoding": "o200k_base",
+  "read_tokens": {
+    "show": 15157,
+    "body": 181,
+    "context": 524
+  }
+}

@@ -1,0 +1,37 @@
+module pricing;
+
+// The unqualified call must resolve in this module, including during proof.
+fn service(net: I64) -> I64
+    requires net >= 0 && net <= 12288;
+    ensures result == net + 7;
+{
+    return net + 7;
+}
+
+fn quote(n: I64) -> I64
+    requires n >= 0 && n <= 4096;
+    ensures result == 3 * n + 7;
+{
+    let net = tariffs.units(n);
+    return service(net);
+}
+
+
+// The outer settlement amount and this amount need not refer to the
+// same value. The proof tracks actual inputs across nested call frames.
+fn gross(amount: I64, tax: I64) -> I64
+    requires amount >= 0 && amount <= 1000000000000;
+    requires tax >= 0 && tax <= 1000000000;
+    ensures result - tax == amount;
+{
+    return amount + tax;
+}
+
+fn release(amount: I64, delivery: I64, refund: I64) -> I64
+    requires amount >= 0 && amount <= 1001000000000;
+    requires delivery >= 0 && delivery <= 1000000;
+    requires refund >= 0 && refund <= 1000000000000;
+    ensures result + refund == amount + delivery;
+{
+    return (amount - refund) + delivery;
+}

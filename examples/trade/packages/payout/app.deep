@@ -1,0 +1,25 @@
+module app;
+
+fn allowed() -> Bool {
+    return deps.risk();
+}
+
+fn charge() -> I64
+    ensures result >= 0;
+{
+    if !allowed() {
+        return 0;
+    }
+    let fees = deps.invoice__fees();
+    return native.first(fees) + native.second(fees);
+}
+
+// Return the merchant payout and the amount held for review.
+fn main() -> Pair {
+    if !allowed() {
+        return native.pair(0, deps.risk__reserve());
+    }
+    let order = deps.invoice();
+    let gross = native.first(order) + native.second(order);
+    return native.pair(gross - deps.invoice__coupon() - charge(), 0);
+}

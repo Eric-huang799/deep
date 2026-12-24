@@ -1,0 +1,15 @@
+module checks;
+
+// 所有版本必须满足的最低条件。示例刻意保留对非整页与舍入规则的选择。
+fn test_pages() -> Bool {
+    return front.pages(0) == 0 && front.pages(100) == 10;
+}
+
+fn test_refund() -> Bool {
+    return back.refund(0) == 0 && back.refund(100) == 15;
+}
+
+fn test_combined() -> Bool {
+    let code = app.main();
+    return code / 1000 >= 10 && code % 1000 <= 15;
+}

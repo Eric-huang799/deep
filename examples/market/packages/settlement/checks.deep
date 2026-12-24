@@ -1,0 +1,5 @@
+module checks;
+
+fn test_amount() -> Bool {
+    return app.main() >= 160 && app.main() <= 210;
+}

@@ -1,0 +1,39 @@
+{
+  "exe_sha256": {
+    "Deep 0.6.0": "676a29ac05ad001f49820a91cca928551a492cee0e45bb9e29906221310e84d6",
+    "Deep 0.7.0": "209cd2da8c9c4afe3ea7074e5998c48f0ff88edda627e5afc7d11adc7a66ae45"
+  },
+  "source_sha256": "ccd54dd55e9ad888c0884850d81f007850a2f58d235c8c040b4402c5fe696a7b",
+  "pairs": 121,
+  "preheat": 20,
+  "results": {
+    "direct_native": {
+      "old_ms": 0.1388,
+      "new_ms": 0.1276,
+      "speedup": 1.0877742946708466,
+      "paired_median": 1.0962309542902968,
+      "faster": 114
+    },
+    "direct_verify": {
+      "old_ms": 1.364,
+      "new_ms": 1.3239,
+      "speedup": 1.0302892967746808,
+      "paired_median": 1.0332397359034682,
+      "faster": 108
+    },
+    "split_native": {
+      "old_ms": 0.1535,
+      "new_ms": 0.1401,
+      "speedup": 1.0956459671663097,
+      "paired_median": 1.1071428571428572,
+      "faster": 110
+    },
+    "split_verify": {
+      "old_ms": 1.6467,
+      "new_ms": 1.582,
+      "speedup": 1.040897597977244,
+      "paired_median": 1.0576114081996435,
+      "faster": 96
+    }
+  }
+}

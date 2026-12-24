@@ -1,0 +1,30 @@
+{
+  "count": 16000,
+  "hot_seed": 2345,
+  "hot_rounds": 61,
+  "cli_rounds": 17,
+  "warmups": 20,
+  "python": "3.12.7",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "node": "v24.13.0",
+  "deep": "Deep 0.7.0",
+  "deep_sha256": "209cd2da8c9c4afe3ea7074e5998c48f0ff88edda627e5afc7d11adc7a66ae45",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "logical_cpu": 24,
+  "sources": {
+    "calc.deep": "ccd54dd55e9ad888c0884850d81f007850a2f58d235c8c040b4402c5fe696a7b",
+    "calc.rs": "341a0444a5754edc2ed41bca278f2bf5755cefce2942c28e657348d305514e71",
+    "calc.js": "46ae20aa28f2aef5510600e4883819cd8a09f219981dd549a014498321913468",
+    "calc.py": "553f99e7e0cf74bfafa1e3d2b4573e510da5dcc531a1d76fddffc84caa87ca71",
+    "measure.py": "54c357569e75acaf57ef50ca1150c39d420b74e2854692b2030482cc403da026"
+  },
+  "rust_flags": [
+    "--edition=2021",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "overflow-checks=yes"
+  ],
+  "checked_results": 980
+}

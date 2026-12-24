@@ -1,0 +1,9 @@
+module checks;
+
+fn test_invoice() -> Bool {
+    let order = app.main();
+    let fee = app.fees();
+    return native.first(order) >= app.coupon()
+        && native.second(order) >= 0
+        && native.first(fee) >= 0 && native.second(fee) >= 0;
+}

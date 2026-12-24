@@ -1,0 +1,30 @@
+{
+  "version": "Deep 0.4.1",
+  "sha256": "5da1684d55f1e17e0bcb5d8a6385b58e4dc2dac17d4bd881af26d10e682939c8",
+  "releases": 1000,
+  "repeats": 9,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.7",
+  "head": "9e46f23623babd806e132fe1ea8a85f9b295346b29008104be69f58dd182b634",
+  "ordered_log_matches": [
+    "auto",
+    "checkpoint",
+    "corrupt",
+    "repaired"
+  ],
+  "checkpoint_ms": 158.7369,
+  "corruption": "last byte of oldest pack xor 1",
+  "fallback": {
+    "ok": true,
+    "head": "v1000",
+    "version_count": 1000,
+    "indexed": 0,
+    "loose": 1000,
+    "written": false
+  },
+  "fallback_ms": 151.0288,
+  "repair_ms": 149.381,
+  "repaired_byte_identical": true,
+  "reexecuted": 1000,
+  "rollbacks": 20
+}

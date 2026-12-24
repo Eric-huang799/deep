@@ -1,0 +1,20 @@
+module math;
+
+fn sum_to(n: I64) -> I64
+    requires n >= 0 && n <= 10000;
+    ensures result == n * (n + 1) / 2;
+{
+    var i = 0;
+    var sum = 0;
+    while i < n {
+        i = i + 1;
+        sum = sum + i;
+    }
+    return sum;
+}
+
+fn main() -> I64 {
+    let answer = sum_to(100);
+    assert answer == 5050;
+    return answer;
+}

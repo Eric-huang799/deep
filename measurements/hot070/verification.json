@@ -1,0 +1,12 @@
+{
+  "total_replies": 232,
+  "full_receipts": 218,
+  "equal_state_comparisons": 169,
+  "restorations": 96,
+  "failed_edits_unchanged": 4,
+  "independent_audits": 8,
+  "initial_state": "29c14cd96704becc353cb596ba5e505cc054e7cea50c6f5decc440e231f04308",
+  "final_state": "29c14cd96704becc353cb596ba5e505cc054e7cea50c6f5decc440e231f04308",
+  "releases_per_arm": 49,
+  "final_version": "r23"
+}

@@ -1,0 +1,13 @@
+module checks;
+
+fn test_pages() -> Bool {
+    return billing.pages(0) == 0 && billing.pages(100) == 10
+        && billing.pages(101) == 11 && billing.pages(1) == 1;
+}
+fn test_refund() -> Bool {
+    return billing.refund(0) == 0 && billing.refund(100) == 15
+        && billing.refund(99) == 15 && billing.refund(10) == 2;
+}
+fn test_pair() -> Bool {
+    return app.main() == native.pair(11, 15);
+}

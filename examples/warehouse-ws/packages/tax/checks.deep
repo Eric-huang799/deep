@@ -1,0 +1,5 @@
+module checks;
+
+fn test_rate() -> Bool {
+    return app.rate() >= 0 && app.rate() <= 100;
+}

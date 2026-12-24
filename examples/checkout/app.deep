@@ -1,0 +1,23 @@
+module app;
+
+// One line per order. All amounts are in cents.
+fn quote(line: Text) -> Receipt {
+    let at = Text.find(line, "|");
+    assert at > 0;
+    let customer = Text.slice(line, 0, at);
+    let rest = Text.slice(line, at + 1, line.len);
+    let sep = Text.find(rest, "|");
+    assert sep > 0;
+    let plan = Text.slice(rest, 0, sep);
+    var tier = Tier.Regular;
+    if plan == "VIP" {
+        tier = Tier.Member;
+    } else {
+        assert plan == "STD";
+    }
+    return pricing.checkout(customer, tier, model.cart(Text.slice(rest, sep + 1, rest.len)));
+}
+
+fn main() -> Receipt {
+    return quote("王可|VIP|1250*2,300*1");
+}

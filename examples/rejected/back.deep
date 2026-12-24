@@ -1,0 +1,9 @@
+module back;
+
+// 故意写错。通过类型和函数契约，但 test_refund 会拒绝这次提交。
+fn refund(cents: I64) -> I64
+    requires cents >= 0 && cents <= 1000000;
+    ensures result >= 0 && result <= cents;
+{
+    return 0;
+}

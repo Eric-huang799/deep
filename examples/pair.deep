@@ -1,0 +1,33 @@
+module pair;
+
+// Return page and refund counts separately without multiplying them together.
+fn pages(rows: I64) -> I64 requires rows >= 0; {
+    if rows == 0 {
+        return 0;
+    } else if rows <= 10 {
+        return 1;
+    } else {
+        return 1 + (rows - 1) / 10;
+    }
+}
+
+fn refund(cents: I64) -> I64
+    requires cents >= 0 && cents <= 1000000;
+    ensures result >= 0 && result <= cents;
+{
+    return (cents * 15 + 50) / 100;
+}
+
+fn summary(rows: I64, cents: I64) -> Pair {
+    return native.pair(pages(rows), refund(cents));
+}
+
+fn valid(p: Pair) -> Bool {
+    return native.first(p) >= 0 && native.second(p) >= 0;
+}
+
+fn main() -> Pair {
+    let p = summary(101, 99);
+    assert valid(p);
+    return p;
+}

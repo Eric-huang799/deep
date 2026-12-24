@@ -1,0 +1,28 @@
+module app;
+
+type Summary = Entry<Text,I64>;
+record Invoice { sku: Text, quantity: I64, gross: I64, reserve: I64, available: I64 }
+type Response = Result<Invoice,Text>;
+
+fn hold(gross: I64) -> I64
+    requires gross >= 0 && gross <= 1000000000;
+    ensures result >= 0 && result <= gross;
+{
+    return fees.reserve(gross);
+}
+
+fn invoice(line: Text) -> Response {
+    match stock.parse(line) {
+        Parsed.err(msg) { return Response.err(msg); }
+        Parsed.ok(item) {
+            let gross = item.count * item.unit;
+            let reserve = hold(gross);
+            return Response.ok(Invoice(item.sku, item.count, gross, reserve, gross - reserve));
+        }
+    }
+}
+
+fn main() -> Summary {
+    let item = invoice("widget|3|1250").value;
+    return Summary(item.sku, item.available);
+}

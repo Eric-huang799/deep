@@ -1,0 +1,16 @@
+module bounds;
+
+// The input relation cuts the 11 x 11 square down to 66 legal points.
+fn distance(x: I64, y: I64) -> I64
+    requires x >= 0 && x <= 10 && y >= 0 && y <= 10 && x <= y;
+    ensures result >= 0 && result <= 10 && result + x == y;
+{
+    return y - x;
+}
+
+fn square(x: I64) -> I64
+    requires x >= -1000000 && x <= 1000000;
+    ensures result >= 0 && result <= 1000000000000;
+{
+    return x * x;
+}

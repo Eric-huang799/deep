@@ -1,0 +1,13 @@
+{
+  "source_sha256": "e01e64d842dbaa10b16cbebea28b14b22ffc152a0283bfdbd5c19b0f61e5cd17",
+  "exe_sha256": [
+    "545215f6ff3745ea303c94bb8084173097700e3106be2a966a34384405dde385",
+    "209cd2da8c9c4afe3ea7074e5998c48f0ff88edda627e5afc7d11adc7a66ae45"
+  ],
+  "pairs": 10,
+  "median_ms": [
+    980.0553,
+    672.06495
+  ],
+  "faster": 10
+}

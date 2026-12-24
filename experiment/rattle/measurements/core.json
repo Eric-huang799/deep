@@ -1,0 +1,20 @@
+{
+  "exe_sha256": "9299ad99786f62da1eeb88fd310a8a18cdc07a7ec2980c0b283d02e6f409996a",
+  "seed": 770,
+  "files": 2293,
+  "axiom_rechecks": 102,
+  "accept": {
+    "count": 1116,
+    "agree": 1114,
+    "kind_hits": 0,
+    "median_ms": 35.866299999999995,
+    "p95_ms": 72.4153
+  },
+  "reject": {
+    "count": 1177,
+    "agree": 1177,
+    "kind_hits": 1177,
+    "median_ms": 47.2501,
+    "p95_ms": 57.455
+  }
+}

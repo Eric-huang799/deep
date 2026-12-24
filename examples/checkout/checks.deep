@@ -1,0 +1,16 @@
+module checks;
+
+// deep:prove pricing.discount
+fn test_member() -> Bool {
+    let row = app.main();
+    return row.customer == "王可" && row.count == 2 && row.gross == 2800
+        && row.discount >= 0 && row.payable + row.discount == row.gross;
+}
+fn test_regular() -> Bool {
+    return app.quote("A|STD|80*3").payable == 240;
+}
+fn test_update() -> Bool {
+    let before = model.cart("300*2");
+    let after = Cart.set(before, 0, Item(450, 1));
+    return after[0].cents == 450 && before[0].cents == 300 && before != after;
+}

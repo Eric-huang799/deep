@@ -1,0 +1,31 @@
+{
+  "leaves": 128,
+  "items": 800,
+  "packages": 154,
+  "package_edges": 536,
+  "modules": 1717,
+  "functions": 104373,
+  "lines": 1648933,
+  "code_lines": 1337658,
+  "business_functions": 102400,
+  "business_statements": 1126400,
+  "source_bytes": 47668197,
+  "max_package_bytes": 372338,
+  "source_sha256": "e01e64d842dbaa10b16cbebea28b14b22ffc152a0283bfdbd5c19b0f61e5cd17",
+  "root_value": 31008191676,
+  "compiler": "Deep 0.7.0",
+  "exe_sha256": "209cd2da8c9c4afe3ea7074e5998c48f0ff88edda627e5afc7d11adc7a66ae45",
+  "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "logical_cpu": 24,
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.7",
+  "replays": 5,
+  "local_pairs": 20,
+  "global_pairs": 3,
+  "groups": [
+    "default",
+    "disk",
+    "serve",
+    "serve_disk"
+  ]
+}

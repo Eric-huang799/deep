@@ -1,0 +1,9 @@
+module app;
+
+fn rate() -> I64 {
+    return 10;
+}
+
+fn main() -> I64 {
+    return rate();
+}

@@ -1,0 +1,15 @@
+module tariffs;
+
+fn units(n: I64) -> I64
+    requires n >= 0 && n <= 4096;
+    ensures result == 3 * n;
+{
+    var i = 0;
+    var fee = 0;
+    while i < n {
+        assert fee == i * 3;
+        fee = fee + 3;
+        i = i + 1;
+    }
+    return fee;
+}

@@ -1,0 +1,13 @@
+module settlement;
+
+// Signed balances allow a refund to draw on an earlier billing period.
+fn net(amount: I64, tax: I64, delivery: I64, refund: I64) -> I64
+    requires amount >= 0 && amount <= 1000000000000;
+    requires tax >= 0 && tax <= 1000000000;
+    requires delivery >= 0 && delivery <= 1000000;
+    requires refund >= 0 && refund <= 1000000000000;
+    ensures result + refund == amount + tax + delivery;
+{
+    let subtotal = pricing.gross(amount, tax);
+    return pricing.release(subtotal, delivery, refund);
+}

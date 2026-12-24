@@ -1,0 +1,14 @@
+module checks;
+
+fn test_coupon_budget() -> Bool {
+    return deps.invoice__coupon() <= 2000;
+}
+
+fn test_conservation() -> Bool {
+    let order = deps.invoice();
+    let collected = native.first(order) + native.second(order) - deps.invoice__coupon();
+    let result_pair = app.main();
+    let released = native.first(result_pair);
+    let held = native.second(result_pair);
+    return released >= 0 && held >= 0 && released + held + app.charge() == collected;
+}

@@ -1,0 +1,15 @@
+module billing;
+
+fn pages(rows: I64) -> I64
+    requires rows >= 0;
+    ensures result >= 0;
+{
+    return rows / 10;
+}
+
+fn refund(cents: I64) -> I64
+    requires cents >= 0 && cents <= 1000000;
+    ensures result >= 0 && result <= cents;
+{
+    return cents * 15 / 100;
+}

@@ -1,0 +1,15 @@
+module checks;
+
+// Deliberately allow either policy on the two rounding boundaries.
+fn test_pages() -> Bool {
+    return billing.pages(0) == 0 && billing.pages(100) == 10;
+}
+fn test_refund() -> Bool {
+    return billing.refund(0) == 0 && billing.refund(100) == 15;
+}
+fn test_pair() -> Bool {
+    let p = app.main();
+    let pages = native.first(p);
+    let cents = native.second(p);
+    return (pages == 10 || pages == 11) && (cents == 14 || cents == 15);
+}

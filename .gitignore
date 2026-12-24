@@ -1,0 +1,22 @@
+# build output
+/target/
+**/target/
+
+# local demo workspaces created at the repository root by the .cmd demos
+/Orders-*/
+/Trade-*/
+/Typed-*/
+/Warehouse-*/
+/Workspace-*/
+/Checkout-*/
+/*-snapshot/
+
+# scratch
+*.tmp
+*.log.tmp
+.DS_Store
+Thumbs.db
+
+# local internal handoff folders (not part of the public tree)
+/outputs/
+/work/

@@ -1,0 +1,4 @@
+run
+patch v0 v1 pricing.discount examples/checkout/quarter.body
+rollback v1 v2 v0 pricing.discount
+quit

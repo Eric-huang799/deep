@@ -1,0 +1,8 @@
+module back;
+
+fn refund(cents: I64) -> I64
+    requires cents >= 0 && cents <= 1000000;
+    ensures result >= 0 && result <= cents;
+{
+    return (cents * 15 + 50) / 100;
+}

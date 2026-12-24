@@ -1,0 +1,346 @@
+   Compiling deep v0.12.0 (<repo>)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.82s
+warning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+     Running unittests src\lib.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/0e3ea9f8f0e10df7\out\deep-0e3ea9f8f0e10df7.exe)
+
+running 67 tests
+test bytecode::jit::tests::reject_invalid_layout_before_assembly ... ok
+test bytecode::tests::loops_and_recursive_calls_share_finite_limits ... ok
+test bytecode::tests::pair_values_are_exact_and_never_coerced ... ok
+test bytecode::tests::native_conversions_check_range_and_nonfinite_results ... ok
+test bytecode::tests::arithmetic_never_wraps_and_reports_operator_position ... ok
+test bytecode::tests::loop_locals_nested_calls_and_postconditions ... ok
+test bytecode::tests::native_vectors_are_typed_closed_and_do_not_add_external_dependencies ... ok
+test bytecode::tests::all_exits_check_contracts_without_body_locals ... ok
+test bytecode::tests::short_circuit_skips_evaluation_but_never_type_or_permission_checks ... ok
+test bytecode::tests::break_targets_the_innermost_loop_and_still_checks_unreachable_code ... ok
+test bytecode::tests::rejects_bad_scopes_assignments_and_control_flow ... ok
+test history_index::tests::synthetic_index_100k ... ignored, use --release --ignored --nocapture to time the synthetic index
+test bytecode::jit::tests::linked_scalar_uses_current_callee_and_current_positions ... ok
+test bytecode::jit::tests::differential_vectors_and_local_slots ... ok
+test owner::tests::invalid_owner_key_denied_at_enrollment ... ok
+test engine::tests::remap_diagnostics_after_a_comment_edit ... ok
+test parser::tests::contracts_blocks_and_calls ... ok
+test owner::tests::owner_signatures_bind_exact_bytes ... ok
+test engine::tests::changed_or_missing_callee_invalidates_warm_caller ... ok
+test engine::tests::pairs_freeze_like_scalar_values_and_reuse_warm_code ... ok
+test parser::tests::integer_boundaries ... ok
+test parser::tests::precedence_and_associativity ... ok
+test parser::tests::rust_style_surface_parses_to_the_same_core ... ok
+test parser::tests::positions_and_rejected_constructs ... ok
+test patch::tests::only_the_named_body_changes ... ok
+test patch::tests::full_function_definitions_are_accepted_with_a_matching_header ... ok
+test proof::properties::affine_overflow_and_excess_variables_do_not_disappear ... ok
+test proof::tests::existing_contracts_have_affine_proofs ... ok
+test proof::tests::guards_cover_branches_short_circuit_and_mutation ... ok
+test bytecode::tests::arithmetic_matches_wider_integer_oracle ... ok
+test bytecode::jit::tests::differential_pair_and_loop_exits ... ok
+test proof::tests::no_success_for_unsafe_unsupported_or_vacuous_paths ... ok
+test parser::tests::limits_apply_to_flat_and_recursive_inputs ... ok
+test proof::tests::replay_covers_bools_boundaries_and_detects_mismatched_program ... ok
+test proof::tests::recheck_actual_call_arguments_and_do_not_trust_callee_specs ... ok
+test store::workspace::ports::tests::canonical_values_round_trip_without_changing_integer_bits ... ok
+test store::workspace::ports::tests::malformed_record_declarations_and_wires_are_rejected ... ok
+test store::workspace::ports::tests::nested_records_resolve_and_emit_inner_types_first ... ok
+test proof::tests::independent_limits_fail_closed ... ok
+test store::workspace::ports::tests::option_and_result_round_trip_and_reject_bad_tags ... ok
+test store::workspace::ports::tests::records_and_text_round_trip_and_emit_consumer_types ... ok
+test store::workspace::ports::tests::reject_malformed_tokens_unexpected_count_and_wrong_type ... ok
+test bytecode::jit::tests::grouped_debits_preserve_the_first_error ... ok
+test store::workspace::ports::tests::reject_overlapping_import_names_at_the_consumer ... ok
+test proof::tests::replay_distinguishes_samples_and_resource_failure ... ok
+test proof::tests::signed_rounding_relations_enclose_concrete_values ... ok
+test store::workspace::ports::tests::type_declarations_reject_bad_shapes_cycles_and_overflow ... ok
+test history_index::tests::digest_and_link_checks_apply_to_writers ... ok
+test worker::cache::tests::disk_hits_require_current_import_signatures_and_reexecute_checks ... ok
+test patch::tests::fragments_cannot_cross_body_boundaries ... ok
+test proof::tests::signed_interval_operations_enclose_every_concrete_pair ... ok
+test proof::properties::endpoints_unreachable_assertions_and_solver_limits ... ok
+test worker::cache::tests::envelope_rejects_different_source_or_damage ... ok
+test bytecode::jit::tests::inlining_respects_call_depth_and_control_flow ... ok
+test bytecode::jit::tests::differential_integer_edges_and_predicates ... ok
+test bytecode::jit::tests::aggregate_loops_stay_on_the_generic_path ... ok
+test bytecode::jit::tests::differential_fuel_branches_and_calls ... ok
+test bytecode::jit::tests::linked_scalar_machine_integer_edges ... ok
+test history_index::tests::automatic_boundaries_and_partial_manual_tip ... ok
+test bytecode::jit::tests::linked_scalar_budget_witness_and_residual_stack ... ok
+test bytecode::jit::tests::linked_scalar_division_and_remainder ... ok
+test digest::tests::sha256_known_answers ... ok
+test proof::properties::generated_induction_cross_checked_on_all_iterations ... ok
+test history_index::tests::malformed_packs_are_misses_and_repairable ... ok
+test proof::properties::four_variable_affine_aliases_and_scaled_coefficients ... ok
+test proof::tests::generated_contracts_cross_checked_over_entire_small_domain ... ok
+test proof::properties::generated_calls_and_aliases_cross_checked_on_all_inputs ... ok
+
+test result: ok. 66 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running unittests src\main.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/456ac6746a10ca71\out\deep-456ac6746a10ca71.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\agent_loop.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/9fae4d2a992d0151\out\agent_loop-9fae4d2a992d0151.exe)
+
+running 1 test
+test session_select_projects_one_line_without_changing_the_release ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+
+     Running tests\business.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/201f4db5e35f67b8\out\business-201f4db5e35f67b8.exe)
+
+running 6 tests
+test pair_lookalike_cannot_cross_workspace_abi ... ok
+test enum_data_utf8_and_lists_across_all_backends ... ok
+test input_lines_are_never_commands ... ok
+test patch_scanner_ignores_quoted_braces_and_comments ... ok
+test nominal_records_and_limits ... ok
+test project_gate_invocation_and_recovery ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+
+     Running tests\cache.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/2efb3b94ba5551dc\out\cache-2efb3b94ba5551dc.exe)
+
+running 1 test
+test persists_checked_code_retests_repairs_and_rolls_back ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+
+     Running tests\cli.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/f8ceb8ace14f9376\out\cli-f8ceb8ace14f9376.exe)
+
+running 13 tests
+test standalone_program_and_rejected_code ... ok
+test corrupt_object_and_missing_policy_deny_execution ... ok
+test a_project_cannot_start_without_passing_owner_checks ... ok
+test only_one_writer_can_publish_against_the_same_base ... ok
+test only_verified_sessions_may_publish ... ok
+test demo_and_explicit_call ... ok
+test warm_preview_preserves_head_and_comments_reuse_code ... ok
+test compact_output_preserves_rejections_and_publishes_identical_snapshots ... ok
+test revoked_content_cannot_be_rerun_restored_or_resubmitted ... ok
+test patch_size_is_checked_on_the_final_snapshot ... ok
+test stale_base_and_incompatible_rollback_are_rejected ... ok
+test rejected_candidates_do_not_publish_or_consume_a_version ... ok
+test successive_fixes_selective_and_whole_rollback_then_export ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.39s
+
+     Running tests\data.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/3d2b93201a9b64fc\out\data-3d2b93201a9b64fc.exe)
+
+running 2 tests
+test malformed_pair_arguments ... ok
+test pair_in_all_backends ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests\data070.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/c4f5c4ba31219917\out\data070-c4f5c4ba31219917.exe)
+
+running 7 tests
+test map_lookup_equality_and_iteration_are_canonical ... ok
+test matches_are_total_and_payload_is_scoped ... ok
+test inventory_keeps_validation_errors_in_the_result_type ... ok
+test library_handles_unicode_empty_pieces_and_limits ... ok
+test baseline_freezes_templates_even_if_expansion_is_identical ... ok
+test generic_templates_reject_invalid_schemas_and_preserve_nominal_identity ... ok
+test propagate_only_real_variants_and_check_the_return_contract ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+
+     Running tests\diagnostics.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/0aeffbb12279891b\out\diagnostics-0aeffbb12279891b.exe)
+
+running 1 test
+test all_diagnostics_are_documented ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\ergonomics.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/91789014f56cc6b6\out\ergonomics-91789014f56cc6b6.exe)
+
+running 5 tests
+test method_calls_read_like_typed_operations ... ok
+test nested_records_cross_packages_and_bad_shapes_are_rejected ... ok
+test evidence_is_labelled_by_format_not_by_compiler_release ... ok
+test patch_accepts_full_functions_and_rejects_changed_headers ... ok
+test select_projects_package_maps_without_changing_state ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+
+     Running tests\evidence.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/5fd6f11b1233f91c\out\evidence-5fd6f11b1233f91c.exe)
+
+running 8 tests
+test nested_bad_call_is_not_an_excluded_top_level_input ... ok
+test cyclic_impact_is_finite_and_deduplicated ... ok
+test edited_report_never_verifies ... ok
+test two_dimensional_box_and_integer_endpoints_are_checked_without_overflow ... ok
+test compact_reload_preserves_explicit_access_to_the_log ... ok
+test original_record_survives_preview_and_reports_untested_contracts ... ok
+test rejected_declarations_and_fuel_do_not_initialize ... ok
+test missed_input_and_property_block_both_publications ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+     Running tests\guarantees.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/bc1db807f4a55c66\out\guarantees-bc1db807f4a55c66.exe)
+
+running 4 tests
+test the_binary_has_no_network_or_telemetry_dependency ... ok
+test the_only_child_process_is_deep_itself ... ok
+test the_source_tree_has_no_network_or_decision_services ... ok
+test guarantees_are_reported_as_machine_readable_json ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\index.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/8bc5cd1dd9715f16\out\index-8bc5cd1dd9715f16.exe)
+
+running 1 test
+test checkpoint_is_a_derivative_and_full_replay_does_not_trust_it ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+     Running tests\injection.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/dabbbcb27d386d1c\out\injection-dabbbcb27d386d1c.exe)
+
+running 2 tests
+test a_code_shaped_call_argument_round_trips_as_data ... ok
+test hostile_text_output_cannot_inject_a_function ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests\isolation.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/4549ee8bd56c3f05\out\isolation-4549ee8bd56c3f05.exe)
+
+running 1 test
+test windows_worker_isolation ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\merge.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/f50bce1f54476f0e\out\merge-f50bce1f54476f0e.exe)
+
+running 4 tests
+test concurrent_edits_to_one_function_have_only_one_winner ... ok
+test concurrent_cli_merges_keep_both_disjoint_edits ... ok
+test merge_revalidates_the_actual_combination_before_publication ... ok
+test merge_can_rebase_disjoint_functions_but_patch_stays_strict ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.78s
+
+     Running tests\patch.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/88b033e34ec7de77\out\patch-88b033e34ec7de77.exe)
+
+running 1 test
+test edit_preview_publish_and_revisit_one_body ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+     Running tests\ports.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/3d089f400f2ceddf\out\ports-3d089f400f2ceddf.exe)
+
+running 5 tests
+test all_sixteen_pair_outputs_survive_serialization ... ok
+test extrema_and_bool_main_roundtrip_without_output_directives ... ok
+test exported_functions_are_executed_even_when_not_referenced ... ok
+test reject_wrong_or_unrepresentable_declarations ... ok
+test field_only_change_reaches_consumers_and_can_be_reverted ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.83s
+
+     Running tests\proof.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/b2823729ffb1ea9d\out\proof-b2823729ffb1ea9d.exe)
+
+running 5 tests
+test prove_receipts_name_the_verdict_and_fail_when_not_proved ... ok
+test required_proof_cannot_be_disguised_as_editable_assertions ... ok
+test gate_rechecks_a_changed_leaf_even_when_the_caller_is_unchanged ... ok
+test explicit_gate_is_required_to_reject_an_unproven_edit ... ok
+test static_reports_single_file_and_ledger ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+
+     Running tests\proof070.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/3b1f9f6f7fb9dd5a\out\proof070-3b1f9f6f7fb9dd5a.exe)
+
+running 4 tests
+test signed_refund_conservation_over_four_wide_ranges ... ok
+test partition_certificates_and_failed_candidates ... ok
+test no_assumption_from_loop_assertions_or_unknown_termination ... ok
+test deep_dependency_edit_invalidates_caller_proof_and_rollback_restores_it ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+
+     Running tests\records.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/e13b70832da1c548\out\records-e13b70832da1c548.exe)
+
+running 3 tests
+test text_ports_keep_spaces_delimiters_and_empty_values ... ok
+test record_schema_errors_are_reported_at_init ... ok
+test records_cross_packages_and_recovery_keeps_the_new_version ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.71s
+
+     Running tests\repository.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/c940980af6c9f865\out\repository-c940980af6c9f865.exe)
+
+running 3 tests
+test missing_inputs_are_identical ... ok
+test serve_format_applies_to_one_request_and_keeps_worker_hot ... ok
+test embedded_session_restores_a_single_function ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running tests\rust_surface.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/2b8779e23193f07e\out\rust_surface-2b8779e23193f07e.exe)
+
+running 4 tests
+test a_final_expression_is_the_function_value ... ok
+test rust_style_workspace_runs_and_verifies ... ok
+test let_mut_is_mutable_and_plain_let_is_not ... ok
+test brace_constructors_report_missing_unknown_and_duplicate_fields ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+     Running tests\tasks.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/a7fb23af15651e1e\out\tasks-a7fb23af15651e1e.exe)
+
+running 4 tests
+test async_ordered_stateful_cancelled_and_collision_safe ... ok
+test failed_batch_has_no_partial_file ... ok
+test workspace_tasks_use_the_matching_upstream_release ... ok
+test transitive_package_lock_is_checked_before_build ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+
+     Running tests\type_ports.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/cbff4acb43870d86\out\type_ports-cbff4acb43870d86.exe)
+
+running 3 tests
+test option_and_result_ports_round_trip_through_the_workspace ... ok
+test option_result_shapes_must_match_the_producer ... ok
+test invoke_runs_parameterised_functions_with_upstream_values ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+     Running tests\witness.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/78f293a856bcffb4\out\witness-78f293a856bcffb4.exe)
+
+running 2 tests
+test assertion_in_recursive_leaf_and_vector_result ... ok
+test actual_callers_and_failed_postcondition ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests\workspace.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/9effc2c30689accb\out\workspace-9effc2c30689accb.exe)
+
+running 7 tests
+test graph_rejects_cycles_aliases_missing_edges_and_reserved_sources ... ok
+test two_individually_valid_functions_cannot_break_a_shared_test ... ok
+test cache_damage_cannot_degrade_checks_and_audit_detects_record_damage ... ok
+test serving_rechecks_the_latest_release_and_keeps_rejections_local ... ok
+test failed_downstream_and_candidate_cannot_publish ... ok
+test batches_publish_the_union_and_reject_partial_edits ... ok
+test diamond_restores_and_audits_releases ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.31s
+
+     Running tests\workspace_owner.rs (<build>\x86_64-pc-windows-gnu\debug\build\deep/425099718a16fbb4\out\workspace_owner-425099718a16fbb4.exe)
+
+running 4 tests
+test enrollment_is_explicit_and_cannot_be_replaced ... ok
+test all_publishing_entries_require_approval ... ok
+test identical_owned_projects_have_distinct_approval_domains ... ok
+test unsigned_proposal_is_repeatable_but_cannot_be_published ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+
+   Doc-tests deep
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

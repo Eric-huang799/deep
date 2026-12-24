@@ -1,0 +1,30 @@
+module model;
+
+enum Tier { Regular, Member }
+record Item { cents: I64, quantity: I64 }
+list Cart(Item, 64);
+record Receipt { customer: Text, tier: Tier, count: I64, gross: I64, discount: I64, payable: I64 }
+
+fn item(spec: Text) -> Item {
+    let at = Text.find(spec, "*");
+    assert at > 0;
+    let price = Text.parse_i64(Text.slice(spec, 0, at));
+    let qty = Text.parse_i64(Text.slice(spec, at + 1, spec.len));
+    assert price >= 0 && price <= 1000000;
+    assert qty > 0 && qty <= 1000;
+    return Item(price, qty);
+}
+
+fn cart(s: Text) -> Cart {
+    var rest = s;
+    var items = Cart.empty();
+    while true {
+        let cut = Text.find(rest, ",");
+        if cut < 0 {
+            return Cart.push(items, item(rest));
+        }
+        items = Cart.push(items, item(Text.slice(rest, 0, cut)));
+        rest = Text.slice(rest, cut + 1, rest.len);
+    }
+    return items;
+}

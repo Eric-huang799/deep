@@ -1,0 +1,21 @@
+module pricing;
+
+fn discount(gross: I64) -> I64
+    requires gross >= 0 && gross <= 64000000000;
+    ensures result >= 0 && result <= gross;
+{
+    return gross / 10;
+}
+
+fn checkout(customer: Text, tier: Tier, items: Cart) -> Receipt {
+    var sum = 0;
+    for row in items {
+        sum = sum + row.cents * row.quantity;
+    }
+    var off = 0;
+    match tier {
+        Tier.Member { off = discount(sum); }
+        Tier.Regular { off = 0; }
+    }
+    return Receipt(customer, tier, items.len, sum, off, sum - off);
+}

@@ -1,0 +1,17 @@
+{
+  "exe_sha256": "209cd2da8c9c4afe3ea7074e5998c48f0ff88edda627e5afc7d11adc7a66ae45",
+  "server_sha256": "8922fcf20a24266c1fee0c0f0bad159e8e392de3f819f629cd7797076209996b",
+  "warehouse_lock": "b26d9f029e73c270d0c13944616fe3732a1c1f25069baa4dabef418a268a2427",
+  "project": "3ce921d1ba4676ac23d313d94b379656b6bd5421f064b0a03f61640fbf2306a6",
+  "connections": 123,
+  "valid": 100,
+  "business_errors": 7,
+  "other_rejections": 15,
+  "stale_rejected": true,
+  "historical_audit": true,
+  "exited": true,
+  "ipv4_loopback_only": true,
+  "startup_rejections": 3,
+  "response_median_ms": 5.797,
+  "response_p95_ms": 25.9292
+}

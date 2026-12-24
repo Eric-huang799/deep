@@ -1,0 +1,4 @@
+{
+    if cents == 10 { return 1; }
+    return (cents * 15 + 50) / 100;
+}

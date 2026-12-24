@@ -1,0 +1,370 @@
+[
+  {
+    "cmd": "run",
+    "reply": {
+      "ok": true,
+      "version": "v0",
+      "parsed": [],
+      "compiled": [
+        "app.main",
+        "app.quote",
+        "checks.test_member",
+        "checks.test_regular",
+        "checks.test_update",
+        "model.cart",
+        "model.item",
+        "pricing.checkout",
+        "pricing.discount"
+      ],
+      "reused": [],
+      "build_us": 381,
+      "backend": "verify",
+      "native_bytes": 12025,
+      "static_proved": 1,
+      "static_unknown": 2,
+      "static_no_contract": 6,
+      "static_required": 1,
+      "static_reused": 0,
+      "entry": "app.main",
+      "value": {
+        "customer": "王可",
+        "tier": "Member",
+        "count": 2,
+        "gross": 2800,
+        "discount": 280,
+        "payable": 2520
+      },
+      "tests": [
+        "checks.test_member",
+        "checks.test_regular",
+        "checks.test_update"
+      ],
+      "fuel_used": 902,
+      "vm_ns": 74100,
+      "native_ns": 42700,
+      "bytecode_hits": 0,
+      "bytecode_compiled": 9,
+      "elapsed_us": 17186
+    },
+    "ns": 27507600
+  },
+  {
+    "cmd": "context pricing.discount",
+    "reply": {
+      "ok": true,
+      "version": "v0",
+      "function": "pricing.discount",
+      "functions": 9,
+      "edges": 8,
+      "direct_count": 1,
+      "affected_count": 6,
+      "recursive": false,
+      "entry_affected": true,
+      "affected_tests": [
+        "checks.test_member",
+        "checks.test_regular"
+      ],
+      "affected_range_targets": [],
+      "declaration": "fn discount(gross: I64) -> I64\r\n    requires gross >= 0 && gross <= 64000000000;\r\n    ensures result >= 0 && result <= gross;",
+      "body": "{\r\n    return gross / 10;\r\n}",
+      "dependencies": [],
+      "dependencies_omitted": 0,
+      "types": [
+        "enum Tier { Regular, Member }",
+        "record Item { cents: I64, quantity: I64 }",
+        "list Cart(Item, 64);",
+        "record Receipt { customer: Text, tier: Tier, count: I64, gross: I64, discount: I64, payable: I64 }"
+      ],
+      "proof_required": true,
+      "static_proof": {
+        "function": "pricing.discount",
+        "status": "proved",
+        "method": "interval-v2",
+        "reason": "all_reachable_obligations",
+        "line": 3,
+        "column": 4,
+        "vm_replay": {
+          "status": "passed",
+          "mode": "sample",
+          "checked": 4,
+          "excluded": 2,
+          "fuel_used": 97,
+          "sha256": "1f69626e5189975843a9b9fb1a6625784e3ce3fa57c768d826d81a7613c0ab1f"
+        }
+      },
+      "elapsed_us": 2267
+    },
+    "ns": 2373500
+  },
+  {
+    "cmd": "patch v0 blocked pricing.discount orders/bad.body",
+    "reply": {
+      "ok": false,
+      "code": "E_UNPROVEN",
+      "context": "pricing.discount",
+      "line": 5,
+      "column": 25,
+      "message": "required static contract was not proved: postcondition_not_implied",
+      "counterexample": {
+        "function": "pricing.discount",
+        "args": [
+          37
+        ],
+        "result": 38
+      }
+    },
+    "ns": 7517700
+  },
+  {
+    "cmd": "run",
+    "reply": {
+      "ok": true,
+      "version": "v0",
+      "parsed": [
+        "pricing"
+      ],
+      "compiled": [],
+      "reused": [
+        "app.main",
+        "app.quote",
+        "checks.test_member",
+        "checks.test_regular",
+        "checks.test_update",
+        "model.cart",
+        "model.item",
+        "pricing.checkout",
+        "pricing.discount"
+      ],
+      "build_us": 79,
+      "backend": "verify",
+      "native_bytes": 12025,
+      "static_proved": 1,
+      "static_unknown": 2,
+      "static_no_contract": 6,
+      "static_required": 1,
+      "static_reused": 1,
+      "entry": "app.main",
+      "value": {
+        "customer": "王可",
+        "tier": "Member",
+        "count": 2,
+        "gross": 2800,
+        "discount": 280,
+        "payable": 2520
+      },
+      "tests": [
+        "checks.test_member",
+        "checks.test_regular",
+        "checks.test_update"
+      ],
+      "fuel_used": 902,
+      "vm_ns": 56600,
+      "native_ns": 40700,
+      "bytecode_hits": 0,
+      "bytecode_compiled": 0,
+      "elapsed_us": 2701
+    },
+    "ns": 2778400
+  },
+  {
+    "cmd": "patch v0 v1 pricing.discount orders/quarter.body",
+    "reply": {
+      "ok": true,
+      "version": "v1",
+      "release": "75a434092b5ac2a9f993cbd1cd3809c636d3b16e7151898402d1dab4a9ea6123",
+      "evidence_id": "eb03927ee7b54ecc7e57840002a0b534f2701167cf7093bbe8e19fb28a19f79c",
+      "changed": [
+        "pricing"
+      ],
+      "parsed": [
+        "pricing"
+      ],
+      "compiled": [
+        "pricing.discount"
+      ],
+      "reused": [
+        "app.main",
+        "app.quote",
+        "checks.test_member",
+        "checks.test_regular",
+        "checks.test_update",
+        "model.cart",
+        "model.item",
+        "pricing.checkout"
+      ],
+      "build_us": 120,
+      "backend": "verify",
+      "native_bytes": 12025,
+      "static_proved": 1,
+      "static_unknown": 2,
+      "static_no_contract": 6,
+      "static_required": 1,
+      "static_reused": 1,
+      "entry": "app.main",
+      "value": {
+        "customer": "王可",
+        "tier": "Member",
+        "count": 2,
+        "gross": 2800,
+        "discount": 700,
+        "payable": 2100
+      },
+      "tests": [
+        "checks.test_member",
+        "checks.test_regular",
+        "checks.test_update"
+      ],
+      "fuel_used": 902,
+      "vm_ns": 45700,
+      "native_ns": 37100,
+      "bytecode_hits": 0,
+      "bytecode_compiled": 1,
+      "elapsed_us": 18108
+    },
+    "ns": 18238000
+  },
+  {
+    "cmd": "rollback v1 v2 v0 pricing.discount",
+    "reply": {
+      "ok": true,
+      "version": "v2",
+      "release": "12bec16fcd2109a43b413ed3c6648af7bcbbd8e028e796e4298c25289811c891",
+      "evidence_id": "dc4b7d93e53080ac1556a93b6e50c0bdada2c4540f2b5c4c4f711093de3569f9",
+      "changed": [
+        "pricing"
+      ],
+      "parsed": [
+        "pricing"
+      ],
+      "compiled": [],
+      "reused": [
+        "app.main",
+        "app.quote",
+        "checks.test_member",
+        "checks.test_regular",
+        "checks.test_update",
+        "model.cart",
+        "model.item",
+        "pricing.checkout",
+        "pricing.discount"
+      ],
+      "build_us": 99,
+      "backend": "verify",
+      "native_bytes": 12025,
+      "static_proved": 1,
+      "static_unknown": 2,
+      "static_no_contract": 6,
+      "static_required": 1,
+      "static_reused": 1,
+      "entry": "app.main",
+      "value": {
+        "customer": "王可",
+        "tier": "Member",
+        "count": 2,
+        "gross": 2800,
+        "discount": 280,
+        "payable": 2520
+      },
+      "tests": [
+        "checks.test_member",
+        "checks.test_regular",
+        "checks.test_update"
+      ],
+      "fuel_used": 902,
+      "vm_ns": 55600,
+      "native_ns": 41700,
+      "bytecode_hits": 0,
+      "bytecode_compiled": 0,
+      "elapsed_us": 12267
+    },
+    "ns": 12401800
+  },
+  {
+    "cmd": "audit v1",
+    "reply": {
+      "ok": true,
+      "version": "v1",
+      "evidence_match": true,
+      "proof": "not_proven",
+      "parsed": [
+        "pricing"
+      ],
+      "compiled": [],
+      "reused": [
+        "app.main",
+        "app.quote",
+        "checks.test_member",
+        "checks.test_regular",
+        "checks.test_update",
+        "model.cart",
+        "model.item",
+        "pricing.checkout",
+        "pricing.discount"
+      ],
+      "build_us": 99,
+      "backend": "verify",
+      "native_bytes": 12025,
+      "static_proved": 1,
+      "static_unknown": 2,
+      "static_no_contract": 6,
+      "static_required": 1,
+      "static_reused": 1,
+      "entry": "app.main",
+      "value": {
+        "customer": "王可",
+        "tier": "Member",
+        "count": 2,
+        "gross": 2800,
+        "discount": 700,
+        "payable": 2100
+      },
+      "tests": [
+        "checks.test_member",
+        "checks.test_regular",
+        "checks.test_update"
+      ],
+      "fuel_used": 902,
+      "vm_ns": 54200,
+      "native_ns": 41000,
+      "bytecode_hits": 0,
+      "bytecode_compiled": 0,
+      "elapsed_us": 3204
+    },
+    "ns": 3305700
+  },
+  {
+    "cmd": "log",
+    "reply": {
+      "ok": true,
+      "head": "v2",
+      "history": [
+        {
+          "version": "v2",
+          "action": "restore.v0.pricing.discount",
+          "release": "12bec16fcd2109a43b413ed3c6648af7bcbbd8e028e796e4298c25289811c891"
+        },
+        {
+          "version": "v1",
+          "action": "patch",
+          "release": "75a434092b5ac2a9f993cbd1cd3809c636d3b16e7151898402d1dab4a9ea6123"
+        },
+        {
+          "version": "v0",
+          "action": "init",
+          "release": "58f06b259abb1dc8fa6ec03221363fc30516f778f7f5aeee361510e569290b0a"
+        }
+      ],
+      "elapsed_us": 353
+    },
+    "ns": 418900
+  },
+  {
+    "cmd": "quit",
+    "reply": {
+      "ok": true,
+      "session": "closed",
+      "elapsed_us": 66613
+    },
+    "ns": 1417600
+  }
+]

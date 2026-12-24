@@ -1,0 +1,9 @@
+module front;
+
+// 1.2.1 会漏掉最后一个不满 10 条的页面。
+fn pages(rows: I64) -> I64
+    requires rows >= 0;
+    ensures result >= 0;
+{
+    return rows / 10;
+}

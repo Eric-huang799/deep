@@ -1,0 +1,11 @@
+{
+  "exe_sha256": "209cd2da8c9c4afe3ea7074e5998c48f0ff88edda627e5afc7d11adc7a66ae45",
+  "source_sha256": "fba6e55656e0feb4e4279f16cd27b6823033c535e702b63ff4467cfde2157ac2",
+  "seed": 70919,
+  "input_sha256": "d702c2219480bcf49d1656651948ceb068497b901d14bb335551d64e60df60d3",
+  "output_sha256": "71ad769ae6049e933fa9b202f2cb14bf77a6b3bb7a0f038edaccf193065363d7",
+  "rows": 1010,
+  "valid": 1000,
+  "business_errors": 9,
+  "rejected": 1
+}

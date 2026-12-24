@@ -1,0 +1,9 @@
+module vector;
+
+fn main() -> F32x4 {
+    let a = native.f32x4(1, 2, 3, 4);
+    let b = native.f32x4(10, 20, 30, 40);
+    let c = native.vector_add_f32(a, b);
+    assert native.lane(c, 2) == 33;
+    return c;
+}

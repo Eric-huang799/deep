@@ -1,0 +1,95 @@
+{
+  "exe_sha256": "92e522d65a376209bfa8dd6aa283f75b8ccb8f4f91dcc652e8490efc32ff60c4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.7",
+  "method": "fresh process per call; timings include startup, work, stdout and exit",
+  "ops": {
+    "guarantees": {
+      "median_ms": 9.212,
+      "min_ms": 8.34,
+      "max_ms": 12.61,
+      "bytes": 623,
+      "reps": 7
+    },
+    "status": {
+      "median_ms": 14.12,
+      "min_ms": 12.85,
+      "max_ms": 28.486,
+      "bytes": 701,
+      "reps": 7
+    },
+    "context": {
+      "median_ms": 26.824,
+      "min_ms": 24.662,
+      "max_ms": 27.664,
+      "bytes": 1110,
+      "reps": 7
+    },
+    "body": {
+      "median_ms": 14.486,
+      "min_ms": 14.13,
+      "max_ms": 16.186,
+      "bytes": 249,
+      "reps": 7
+    },
+    "evidence": {
+      "median_ms": 14.471,
+      "min_ms": 13.174,
+      "max_ms": 19.31,
+      "bytes": 485,
+      "reps": 7
+    },
+    "run_selected": {
+      "median_ms": 37.255,
+      "min_ms": 35.807,
+      "max_ms": 58.062,
+      "bytes": 325,
+      "reps": 7
+    },
+    "invoke": {
+      "median_ms": 27.983,
+      "min_ms": 26.919,
+      "max_ms": 33.6,
+      "bytes": 246,
+      "reps": 7
+    },
+    "try_patch": {
+      "median_ms": 30.823,
+      "min_ms": 29.848,
+      "max_ms": 32.413,
+      "bytes": 275,
+      "reps": 7
+    },
+    "patch": {
+      "median_ms": 54.031,
+      "min_ms": 40.441,
+      "max_ms": 65.047,
+      "bytes": 852,
+      "reps": 7
+    },
+    "init": {
+      "median_ms": 95.855,
+      "min_ms": 81.861,
+      "max_ms": 131.565,
+      "bytes": 837,
+      "reps": 7
+    }
+  },
+  "session": {
+    "lines_per_run": 5,
+    "runs": 5,
+    "median_ms_per_line": 20.402,
+    "min_ms_per_line": 19.831,
+    "max_ms_per_line": 24.661,
+    "median_bytes_per_line": 471,
+    "fresh_process_median_ms_per_line": 21.376,
+    "fresh_process_lines": 5,
+    "line_labels": [
+      "status",
+      "context",
+      "body",
+      "evidence",
+      "run"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+module front;
+
+fn pages(rows: I64) -> I64
+    requires rows >= 0;
+    ensures result >= 0;
+{
+    if rows == 0 { return 0; }
+    return 1 + (rows - 1) / 10;
+}

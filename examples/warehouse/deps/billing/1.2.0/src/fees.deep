@@ -1,0 +1,8 @@
+module fees;
+
+fn reserve(cents: I64) -> I64
+    requires cents >= 0 && cents <= 1000000000;
+    ensures result >= 0 && result <= cents;
+{
+    return rates.amount(cents);
+}

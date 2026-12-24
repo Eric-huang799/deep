@@ -1,0 +1,13 @@
+module price;
+
+fn list() -> I64
+    ensures result >= 90 && result <= 120;
+{
+    return 100;
+}
+
+fn promo() -> I64
+    ensures result >= 0 && result <= 15;
+{
+    return 10;
+}

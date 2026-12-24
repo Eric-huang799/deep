@@ -1,0 +1,55 @@
+{
+  "exe_sha256": "5f2db97368dd48d886bbe1982e6d4bb7f15f862cdb7ee102a6ec06e59e887e2f",
+  "template_sha256": "f00cba89af684798b63be9d76822e03eab733fe0b24cdf0caa13459476d8850f",
+  "source_sha256": "9903459334855d1721c9352686d7d088fa6d555557067cbad74191096bc1d82c",
+  "version": "antt 0.0.0 (build src-d38b888dd0f724ccd7b6e47031e5a5a8e2a9bb07aa1d70aad1b158d80de0e979.bid-15a088ad5e1bd912ff73fe6850faf43726c497360380b6f33c4fefb7008e3875)",
+  "entry": {
+    "n": 5,
+    "median_ms": 561.1016,
+    "min_ms": 557.7994,
+    "max_ms": 567.1053,
+    "answer": "\"valid\""
+  },
+  "net": {
+    "n": 5,
+    "median_ms": 602.8873,
+    "min_ms": 602.6004,
+    "max_ms": 652.579,
+    "answer": "\"valid\""
+  },
+  "direct": {
+    "n": 5,
+    "median_ms": 641.0505,
+    "min_ms": 631.8885,
+    "max_ms": 669.5923,
+    "answer": "\"valid\""
+  },
+  "split": {
+    "n": 5,
+    "median_ms": 666.8648,
+    "min_ms": 654.8453,
+    "max_ms": 690.0855,
+    "answer": "\"valid\""
+  },
+  "all": {
+    "n": 5,
+    "median_ms": 724.0539,
+    "min_ms": 709.1015,
+    "max_ms": 733.2088,
+    "answer": "\"valid\""
+  },
+  "wrong_type": {
+    "n": 5,
+    "median_ms": 558.7643,
+    "min_ms": 550.7664,
+    "max_ms": 579.5755,
+    "answer": "\"invalid: mismatched types\""
+  },
+  "wrong_syntax": {
+    "n": 5,
+    "median_ms": 542.9854,
+    "min_ms": 537.6191,
+    "max_ms": 544.2379,
+    "answer": "\"invalid: a syntax error\""
+  }
+}

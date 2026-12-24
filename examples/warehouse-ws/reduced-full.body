@@ -1,0 +1,6 @@
+fn quote() -> Quote {
+    let item = deps.stock__item();
+    let gross = item.count * item.unit;
+    let rate = deps.tax__rate();
+    return Quote(gross, gross * rate / 200);
+}

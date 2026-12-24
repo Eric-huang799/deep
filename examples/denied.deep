@@ -1,0 +1,9 @@
+module denied;
+
+// 未定义的外部入口，即使在不可达分支也无法通过编译。
+fn main() -> I64 {
+    if false {
+        return fs.read(0);
+    }
+    return 0;
+}

@@ -1,0 +1,4 @@
+module app;
+fn main() -> Pair {
+    return native.pair(billing.pages(101), billing.refund(99));
+}

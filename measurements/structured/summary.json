@@ -1,0 +1,33 @@
+{
+  "functions": 104758,
+  "lines": 1651960,
+  "code_lines": 1339564,
+  "modules": 1717,
+  "packages": 154,
+  "named_outputs": 256,
+  "source_sha256": "060552dc3c160efc1a044b3ff8a2a1ab3d624a263a4cd471478ff5f31d30fcc1",
+  "total": 30876927410,
+  "max_held": 692964209,
+  "initial": {
+    "first": 30533963201,
+    "second": 342964209
+  },
+  "exe_sha256": "209cd2da8c9c4afe3ea7074e5998c48f0ff88edda627e5afc7d11adc7a66ae45",
+  "winner": "s0",
+  "failed_check": "checks.test_reserve_limit",
+  "verified_packages": 7,
+  "after_batch": {
+    "first": 30287397060,
+    "second": 589530350
+  },
+  "after_partial": {
+    "first": 30295801660,
+    "second": 581125750
+  },
+  "final": {
+    "first": 30533963201,
+    "second": 342964209
+  },
+  "original_state": "fc0879cf53079db824ad6b926ee3356868c425a209ae1d25bea476b2e22e7109",
+  "final_state": "fc0879cf53079db824ad6b926ee3356868c425a209ae1d25bea476b2e22e7109"
+}

@@ -1,0 +1,47 @@
+module billing;
+
+// A trillion and one possible inputs. The proof checks both inequalities.
+fn pages(rows: I64) -> I64
+    requires rows >= 0 && rows <= 1000000000000;
+    ensures result * 10 >= rows && result * 10 < rows + 10;
+{
+    if rows == 0 { return 0; }
+    return (rows + 9) / 10;
+}
+
+// Intentionally absent from the dynamic tests.
+fn reserve(cents: I64, held: Bool) -> I64
+    requires cents >= 0 && cents <= 1000000000000;
+    ensures result >= 0 && result <= cents;
+{
+    if held { return cents; }
+    return (cents * 400 + 5000) / 10000;
+}
+
+// A small domain. Replay can verify every in-range input in the VM.
+fn band(x: I64) -> I64
+    requires x >= -2 && x <= 2 && x != 0;
+    ensures result >= -10 && result <= 10;
+{
+    return 10 / x;
+}
+
+// A unit step and an immutable bound suffice for automatic induction.
+fn counted(n: I64) -> I64
+    requires n >= 0 && n <= 5;
+    ensures result == n;
+{
+    var i = 0;
+    while i < n { i = i + 1; }
+    return i;
+}
+
+// A stride of two does terminate here, but is outside the induction rule.
+fn by_two(n: I64) -> I64
+    requires n >= 0 && n <= 5;
+    ensures result >= n && result <= n+1;
+{
+    var i = 0;
+    while i < n { i = i + 2; }
+    return i;
+}

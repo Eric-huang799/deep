@@ -1,0 +1,5 @@
+module app;
+
+fn main() -> I64 {
+    return deps.base() * 2;
+}

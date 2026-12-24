@@ -1,0 +1,10 @@
+module app;
+
+fn total(n: I64) -> I64
+    requires n >= 0 && n <= 4096;
+    ensures result == 3 * n + 7;
+{
+    return pricing.quote(n);
+}
+
+fn main() -> I64 { return total(1); }

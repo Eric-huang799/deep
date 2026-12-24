@@ -1,0 +1,12 @@
+module checks;
+
+fn test_order() -> Bool {
+    let o = app.order();
+    let pr = app.error();
+    return o.gross == o.reserve + o.available && o.reserve >= 0 && o.available > 0
+        && pr.code == 1 && pr.message.len > 0;
+}
+
+fn test_problem_type() -> Bool {
+    return deps.stock__problem().code == app.error().code;
+}

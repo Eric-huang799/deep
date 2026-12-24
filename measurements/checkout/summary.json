@@ -1,0 +1,40 @@
+{
+  "exe_sha256": "209cd2da8c9c4afe3ea7074e5998c48f0ff88edda627e5afc7d11adc7a66ae45",
+  "seed": 6229,
+  "stream": [
+    {
+      "version": "v0",
+      "valid": 1000,
+      "invalid": 12,
+      "ms": 2044.8543,
+      "output_sha256": "ac8df989023257b3a4bdda9992dbbe0cebbee3151d8af81c18c7090febc653a9"
+    },
+    {
+      "version": "v1",
+      "valid": 1000,
+      "invalid": 12,
+      "ms": 2069.1731,
+      "output_sha256": "467d3250ebcdd6983645af48cb8de8791e8aa38ba8d6c6a7f2ca0bbd2a5a61aa"
+    },
+    {
+      "version": "v2",
+      "valid": 1000,
+      "invalid": 12,
+      "ms": 1640.7807,
+      "output_sha256": "ac8df989023257b3a4bdda9992dbbe0cebbee3151d8af81c18c7090febc653a9"
+    }
+  ],
+  "compiled": [
+    1,
+    0
+  ],
+  "reused": [
+    8,
+    9
+  ],
+  "static_reused": [
+    1,
+    1
+  ],
+  "evidence_match": true
+}

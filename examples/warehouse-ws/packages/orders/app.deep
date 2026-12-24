@@ -1,0 +1,20 @@
+module app;
+
+record Invoice { sku: Text, count: I64, gross: I64, reserve: I64, available: I64 }
+record Problem { code: I64, message: Text }
+
+fn order() -> Invoice {
+    let item = deps.stock__item();
+    let quote = deps.billing__quote();
+    return Invoice(item.sku, item.count, quote.gross, quote.reserve, quote.gross - quote.reserve);
+}
+
+fn error() -> Problem {
+    let pr = deps.stock__problem();
+    return Problem(pr.code, pr.message);
+}
+
+fn main() -> I64 {
+    let o = order();
+    return o.available;
+}

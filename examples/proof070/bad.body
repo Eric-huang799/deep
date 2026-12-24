@@ -1,0 +1,4 @@
+{
+    if n == 37 { return 0; }
+    return n * 3;
+}

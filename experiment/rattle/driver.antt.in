@@ -1,0 +1,31 @@
+from Prim.Native.String use ◌++◌
+from RattleReference.Names.Crates use Crate
+from RattleReference.Prelude use String, Text, [], accepted, refused, text, ◌>>=◌, ◌∷◌
+from RattleReference.Prelude.Failures use Failure
+from RattleReference.Program.Crates use compile_crate
+from RattleReference.Program.Linking use no_crates
+
+abbrev verdict : Text → String
+verdict input =
+    let base = no_crates (record { max_type_depth = 128 })
+        (record { search_depth = 128; max_macro_depth = 128 }) in
+    let core : Crate = record {
+      name = text "core";
+      dependencies = [];
+      files = [ ([], text "") ];
+    } in
+    let crate : Crate = record {
+      name = text "app";
+      dependencies = [];
+      files = [ ([], input) ];
+    } in
+    elim ((compile_crate base core >>= λ prior. compile_crate prior crate) tt) [
+      | accepted _ ↦ "valid"
+      | refused (Failure.invalid why) ↦ "invalid: " ++ why
+      | refused (Failure.undecided why) ↦ "undecided: " ++ why
+      | refused Failure.no_fuel ↦ "no_fuel"
+      | refused (Failure.internal_error why) ↦ "internal: " ++ why
+    ]
+
+abbrev pub value : String
+value = verdict (text "@SOURCE@")
